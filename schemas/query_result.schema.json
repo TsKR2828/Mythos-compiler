@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythos.local/schemas/query_result.schema.json",
+  "title": "Mythos query result envelope",
+  "description": "Frozen R1 envelope for the R4 query implementation; result rows remain verb-specific.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["query", "query_type", "generated_at", "results", "coverage", "attributions"],
+  "properties": {
+    "query": {"type": "string", "minLength": 1},
+    "query_type": {"enum": ["FIND", "COMPARE", "SLICE", "TRACE"]},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "results": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+    "coverage": {"type": "object", "additionalProperties": true},
+    "attributions": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+  }
+}
+

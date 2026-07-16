@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythos.local/schemas/text_unit.schema.json",
+  "title": "Mythos text unit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["unit_id", "doc_id", "ordinal", "locator", "char_start", "char_end", "text"],
+  "properties": {
+    "unit_id": {"type": "string", "pattern": "^unit_[0-9A-HJKMNP-TV-Z]{26}$"},
+    "doc_id": {"type": "string", "pattern": "^doc_[0-9A-HJKMNP-TV-Z]{26}$"},
+    "ordinal": {"type": "integer", "minimum": 0},
+    "locator": {"type": "string", "minLength": 1},
+    "char_start": {"type": "integer", "minimum": 0},
+    "char_end": {"type": "integer", "minimum": 1},
+    "text": {"type": "string", "minLength": 1}
+  }
+}
+

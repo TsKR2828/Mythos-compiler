@@ -1,0 +1,32 @@
+version: "1.0"
+areas:
+  - east_asia_sinitic
+  - east_asia_japonic
+  - east_asia_koreanic
+  - south_asia_indic
+  - southeast_asia
+  - central_asia_steppe
+  - west_asia_mesopotamian
+  - west_asia_levantine
+  - west_asia_iranian
+  - anatolia
+  - egypt_nile
+  - greece_aegean
+  - rome_italic
+  - celtic
+  - germanic_norse
+  - slavic
+  - baltic
+  - finno_ugric
+  - sub_saharan_west
+  - sub_saharan_east
+  - sub_saharan_south
+  - north_america_indigenous
+  - mesoamerica
+  - andes
+  - amazonia
+  - oceania_polynesia
+  - oceania_melanesia
+  - oceania_micronesia
+  - australia_indigenous
+

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythos.local/schemas/source_document.schema.json",
+  "title": "Mythos source document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id", "title", "title_original", "authors", "doc_role", "lang",
+    "translation_of", "translator", "translation_year", "base_text_note",
+    "provenance_platform", "provenance_url", "license", "license_note",
+    "ingested_at", "checksum_sha256"
+  ],
+  "properties": {
+    "doc_id": {"type": "string", "pattern": "^doc_[0-9A-HJKMNP-TV-Z]{26}$"},
+    "title": {"type": "string", "minLength": 1},
+    "title_original": {"type": ["string", "null"]},
+    "authors": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "doc_role": {"enum": ["primary_text", "translation", "study", "index"]},
+    "lang": {"type": "string", "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]+)*$"},
+    "translation_of": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^doc_[0-9A-HJKMNP-TV-Z]{26}$"}
+      ]
+    },
+    "translator": {"type": ["string", "null"]},
+    "translation_year": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "integer"},
+        {"const": "unknown"}
+      ]
+    },
+    "base_text_note": {"type": ["string", "null"]},
+    "provenance_platform": {"enum": ["gutenberg", "sacred_texts", "cbeta", "kanripo", "manual"]},
+    "provenance_url": {"type": "string"},
+    "license": {"enum": ["public_domain", "public_domain_us", "cc0_1_0", "cc_by_4_0", "cc_by_nc_sa_4_0", "permission_granted", "unknown"]},
+    "license_note": {"type": "string"},
+    "ingested_at": {"type": "string", "format": "date-time"},
+    "checksum_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "if": {
+    "properties": {"translation_of": {"type": "string"}},
+    "required": ["translation_of"]
+  },
+  "then": {
+    "properties": {
+      "translator": {"type": "string", "minLength": 1},
+      "translation_year": {
+        "oneOf": [{"type": "integer"}, {"const": "unknown"}]
+      }
+    }
+  }
+}
+

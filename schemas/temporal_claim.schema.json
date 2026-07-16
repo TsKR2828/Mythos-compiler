@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythos.local/schemas/temporal_claim.schema.json",
+  "title": "Mythos temporal claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_kind", "interval", "precision", "evidence_grade", "basis", "note"],
+  "properties": {
+    "claim_kind": {"enum": ["earliest_attestation", "composition", "oral_origin_estimate", "narrative_setting", "tradition_active"]},
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": ["integer", "null"]},
+        "end": {"type": ["integer", "null"]}
+      }
+    },
+    "precision": {"enum": ["day", "year", "decade", "century", "millennium"]},
+    "evidence_grade": {"enum": ["A", "B", "C", "D"]},
+    "basis": {"type": "string", "minLength": 1},
+    "note": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "interval": {
+            "anyOf": [
+              {"properties": {"start": {"type": "null"}}, "required": ["start"]},
+              {"properties": {"end": {"type": "null"}}, "required": ["end"]}
+            ]
+          }
+        }
+      },
+      "then": {"properties": {"precision": {"const": "millennium"}}}
+    }
+  ]
+}
+

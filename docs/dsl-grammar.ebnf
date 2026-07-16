@@ -1,0 +1,2 @@
+(* Reserved project-structure artifact. The executable DSL belongs to R4 (§9, §12) and is intentionally not implemented in R1. *)
+

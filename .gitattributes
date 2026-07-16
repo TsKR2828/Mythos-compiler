@@ -1,0 +1,14 @@
+* text=auto
+
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.sha256 text eol=lf
+*.ebnf text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# The registered checksum is over the exact upstream byte stream.
+input/motif_index/tmi.csv -text

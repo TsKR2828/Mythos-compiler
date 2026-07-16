@@ -1,0 +1,20 @@
+version: "1.0"
+doc_role: [primary_text, translation, study, index]
+provenance_platform: [gutenberg, sacred_texts, cbeta, kanripo, manual]
+license:
+  - public_domain
+  - public_domain_us
+  - cc0_1_0
+  - cc_by_4_0
+  - cc_by_nc_sa_4_0
+  - permission_granted
+  - unknown
+entry_type: [narrative, ritual, calendar_custom]
+purpose: [offering, purification, exorcism, funerary, healing, initiation, divination_rite, calendrical, vow, other]
+target: [deities, ancestors, ghosts_spirits, nature_forces, buddhas_bodhisattvas, unspecified]
+medium: [smoke, fire, water, food, incense, libation, chant, dance, sacrifice_animal, sacrifice_bloodless, text_recitation, other]
+support_type: [direct, paraphrase, scholarly_inference]
+claim_kind: [earliest_attestation, composition, oral_origin_estimate, narrative_setting, tradition_active]
+precision: [day, year, decade, century, millennium]
+evidence_grade: [A, B, C, D]
+

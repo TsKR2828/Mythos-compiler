@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mythos-compiler"
+version = "0.1.0"
+description = "Cross-cultural mythology and ritual corpus compiler"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "jsonschema>=4.23,<5",
+  "lxml>=5.3,<7",
+  "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.14,<2",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<8",
+]
+
+[project.scripts]
+mythos = "mythos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+branch = true
+source = ["mythos"]
+omit = [
+  "src/mythos/cli.py",
+  "src/mythos/__main__.py",
+  "src/mythos/morphology/*",
+  "src/mythos/spacetime/*",
+  "src/mythos/compare/*",
+]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["mythos"]
+mypy_path = "src"
+exclude = ["tests/"]

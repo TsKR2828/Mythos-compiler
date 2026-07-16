@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythos.local/schemas/motif.schema.json",
+  "title": "Thompson motif node",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["motif_code", "chapter", "label", "parent", "depth", "source_edition", "section_path", "biblio_raw", "implied", "source_row"],
+  "properties": {
+    "motif_code": {"type": "string", "pattern": "^[A-Z][0-9]+(?:\\.[0-9]+)*$"},
+    "chapter": {"enum": ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Z"]},
+    "label": {"type": "string", "minLength": 1},
+    "parent": {
+      "oneOf": [
+        {"type": "string", "pattern": "^[ABCDEFGHJKLMNPQRSTUVWXZ]$"},
+        {"type": "string", "pattern": "^[A-Z][0-9]+(?:\\.[0-9]+)*$"}
+      ]
+    },
+    "depth": {"type": "integer", "minimum": 1},
+    "source_edition": {"const": "Thompson 1955-58 (public domain US)"},
+    "section_path": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+    "biblio_raw": {"type": "string"},
+    "implied": {"type": "boolean"},
+    "source_row": {"type": ["integer", "null"], "minimum": 2}
+  }
+}
+

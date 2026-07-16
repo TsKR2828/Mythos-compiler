@@ -1,0 +1,12 @@
+version: "1.0"
+evidence:
+  minimum_per_entry: 1
+  require_resolvable_unit_ref: true
+ritual:
+  minimum_procedure_steps: 1
+  require_step_evidence_ref: true
+temporal:
+  exact_year_requires_grade: A
+geo:
+  coordinates_require_evidence: true
+

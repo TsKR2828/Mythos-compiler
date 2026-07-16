@@ -1,0 +1,26 @@
+"""Domain errors with stable, user-facing meanings."""
+
+
+class MythosError(Exception):
+    """Base class for expected Mythos failures."""
+
+
+class SchemaValidationError(MythosError):
+    """A JSON value violates a frozen schema."""
+
+
+class DatabaseVersionError(MythosError):
+    """The database is absent or has an incompatible schema version."""
+
+
+class LicenseRejectedError(MythosError):
+    """A document has an unknown license and cannot be ingested."""
+
+
+class MotifChecksumError(MythosError):
+    """The Motif-Index file does not match the registered checksum."""
+
+
+class SourceFormatError(MythosError):
+    """A source file cannot be parsed without inventing information."""
+
