@@ -1,7 +1,3649 @@
-version: "1.0"
-status: deferred_to_r2
-spec_reference: "§7.3"
-weights: null
-threshold: null
-rules: []
-
+version: '2.0'
+engine_version: r2-rule-baseline-aft-v1
+weights:
+  motif: 2.0
+  propp: 1.0
+  keyword: 0.5
+threshold: 0.02
+normalization: 20.0
+max_candidates: 5
+rules:
+- type: ATU 1
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fox
+  - trickster
+  - uther
+  - aarne
+  - thompson
+  - ahead
+  - road
+  - stiff
+  - fox's
+  - trick
+  - brer
+  - stretched
+  - episode
+  - featuring
+  - gullible
+  - uses
+- type: ATU 2
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - ice
+  - frozen
+  - fish
+  - tail
+  - fox
+  - stumpy
+  - jerk
+  - freeze
+  - pull
+  - bruin
+  - that's
+  - hang
+  - bite
+  - feel
+  - snapped
+  - feelin
+- type: ATU 15
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - licked
+  - christening
+  - butter
+  - melted
+  - serving
+  - woke
+  - fox
+  - paws
+  - keg
+  - baptism
+  - godfather
+  - accused
+  - licking
+  - smeared
+  - reynard
+  - wolf's
+- type: ATU 20C
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - ducky
+  - henny
+  - cocky
+  - locky
+  - poosey
+  - goosey
+  - penny
+  - goose
+  - foxy
+  - duck
+  - fox
+  - hen
+  - cock
+  - daddles
+  - hares
+  - falling
+- type: ATU 47A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - tie
+  - horse's
+  - fox
+  - tail
+  - tied
+  - horse
+  - loose
+  - fasten
+  - across
+  - pull
+  - wolf
+  - lying
+  - dashed
+  - hind
+  - legs
+  - fastened
+- type: ATU 47B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - brains
+  - loose
+  - anticipate
+  - approach'd
+  - measurements
+  - mistrust
+  - offer'd
+  - passport
+  - sazhan
+  - sazhans
+  - shoer
+  - tailless
+  - writ
+  - episodes
+  - excus'd
+  - manx
+- type: ATU 50
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - flayed
+  - monarch
+  - summon
+  - doctors
+  - medicine
+  - wrath
+  - sire
+  - tiger
+  - skin
+  - remedy
+  - london
+  - lion
+  - health
+  - cure
+  - attention
+  - sick
+- type: ATU 57
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - hugely
+  - caw
+  - hue
+  - snatching
+  - flattered
+  - plumage
+  - exquisite
+  - beak
+  - madam
+  - wits
+  - cheese
+  - crow
+  - branch
+  - equal
+  - observed
+  - discover
+- type: ATU 63
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - hunts
+  - dips
+  - relinquishing
+  - fleas
+  - index
+  - thrusting
+  - electronic
+  - greedily
+  - holds
+  - lets
+  - desiring
+  - texts
+  - unwilling
+  - wool
+  - fox's
+  - brush
+- type: ATU 66A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - unsuccessful
+  - attempts
+  - capture
+  - deceived
+  - den
+  - battercake
+  - chillun
+  - chimbley
+  - clum
+  - cornder
+  - dong
+  - ev'ything
+  - fallin
+  - gwines
+  - ha'r
+  - han'ful
+- type: ATU 68A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - withdraw
+  - grasped
+  - desiring
+  - unwilling
+  - fist
+  - prize
+  - grain
+  - draw
+  - unable
+  - london
+  - filled
+  - small
+  - half
+- type: ATU 75
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - wolf
+  - nurse
+  - throw
+  - prowling
+  - child
+  - waited
+  - froward
+  - quiet
+  - babe
+  - naughty
+  - expectation
+  - fable
+  - wearied
+  - credence
+  - daintier
+  - fondling
+- type: ATU 91
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - monkey
+  - swam
+  - monkey's
+  - monkeys
+  - cross
+  - cure
+  - shore
+  - fruit
+  - creatures
+  - trees
+  - land
+  - crocodile's
+  - jellyfish
+  - swim
+  - won't
+  - reach
+- type: ATU 92
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - reflection
+  - lion
+  - hare's
+  - roar
+  - hare
+  - lion's
+  - rage
+  - show
+  - animals
+  - teeth
+  - drowned
+  - tiger's
+  - roared
+  - beasts
+  - den
+  - humbly
+- type: ATU 101
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - boar
+  - served
+  - master's
+  - dash
+  - faithful
+  - strength
+  - sultan
+  - advise
+  - eaten
+  - bear's
+  - plan
+  - planned
+  - properly
+  - grown
+  - feeding
+  - hausmarchen
+- type: ATU 103
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sultan
+  - settle
+  - flee
+  - hausmarchen
+  - kinder
+  - doesn't
+  - hund
+  - enemy
+  - household
+  - bite
+  - mouse
+  - und
+  - alte
+  - asterreichische
+  - emaciated
+  - overpowered
+- type: ATU 105
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fox
+  - tricks
+  - hundred
+  - hedgehog
+  - escaped
+  - scholar
+  - cat
+  - pack
+  - wits
+  - wit
+  - poultry
+  - puss
+  - boast
+  - save
+  - danger
+  - intelligence
+- type: ATU 112
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fare
+  - mastiffs
+  - nice
+  - town
+  - dainties
+  - rustic
+  - ale
+  - mouse
+  - bacon
+  - luxury
+  - scraps
+  - dale
+  - barking
+  - abundance
+  - nuts
+  - rough
+- type: ATU 113A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cats
+  - cat
+  - tom
+  - sitting
+  - related
+  - fairies
+  - chimney
+  - voice
+  - black
+  - late
+  - comfortable
+  - mount
+  - wondering
+  - north
+  - rushed
+  - exclaimed
+- type: ATU 122E
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - goat
+  - goats
+  - horns
+  - translated
+  - bruse
+  - cascading
+  - descendents
+  - gja
+  - mouthfull
+  - seg
+  - seters
+  - besonders
+  - cascade
+  - einigen
+  - fete
+  - multiplied
+- type: ATU 122F
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fatter
+  - sharp
+  - grow
+  - sly
+  - wolf
+  - pray
+  - tight
+  - skin
+  - uncle
+  - scarcely
+  - you've
+  - catch
+  - journey
+  - loose
+  - brother
+  - fled
+- type: ATU 124
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - chimney
+  - pig
+  - kettle
+  - pig's
+  - built
+  - brer
+  - wolf
+  - bricks
+  - smoke
+  - straw
+  - brick
+  - o'clock
+  - poured
+  - build
+  - hill
+  - miss
+- type: ATU 130
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - scratched
+  - cock
+  - cat
+  - robbers
+  - doodle
+  - dog
+  - doo
+  - crowing
+  - rooster
+  - crowed
+  - claws
+  - fled
+  - cat's
+  - hearth
+  - we're
+  - perch
+- type: ATU 150
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - egg
+  - wisdom
+  - size
+  - collectors
+  - consolatory
+  - impossibilities
+  - irrecoverable
+  - maxims
+  - winging
+  - accurately
+  - brooks
+  - editors
+  - ostrich
+  - unattainable
+  - angrier
+  - anonymous
+- type: ATU 154
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - skull
+  - split
+  - sack
+  - swore
+  - asko
+  - eric
+  - ille
+  - nnet
+  - threatens
+  - tykes
+  - wether
+  - dobbin
+  - edmonston
+  - hist
+  - huff
+  - marksman
+- type: ATU 155
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - decide
+  - judge
+  - judgment
+  - case
+  - snake
+  - fox
+  - ingratitude
+  - ungrateful
+  - favor
+  - coiled
+  - saved
+  - caught
+  - abide
+  - horse
+  - evil
+  - crawled
+- type: ATU 156
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - thorn
+  - lion
+  - fawned
+  - arena
+  - paw
+  - lion's
+  - spectacle
+  - swollen
+  - wound
+  - androcles
+  - condemned
+  - slave
+  - thrown
+  - gratitude
+  - pardoned
+  - huge
+- type: ATU 160
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - pit
+  - serpent
+  - prison
+  - departed
+  - lion
+  - ornaments
+  - threatened
+  - pitfalls
+  - rope
+  - terrified
+  - ungrateful
+  - extricate
+  - related
+  - city
+  - signified
+  - freed
+- type: ATU 173
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - becomes
+  - age
+  - childish
+  - laughingstock
+  - erect
+  - stage
+  - created
+  - existence
+  - seventy
+  - dog
+  - barking
+  - creeping
+  - dog's
+  - infant
+  - severe
+  - part
+- type: ATU 175
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - stuck
+  - kick
+  - tar
+  - paw
+  - rabbit
+  - patch
+  - brier
+  - han
+  - baby
+  - kin
+  - wid
+  - hit
+  - dis
+  - foot
+  - dat
+  - drought
+- type: ATU 178A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cradle
+  - blood
+  - serpent
+  - greyhound
+  - faithful
+  - overturned
+  - sword
+  - beth
+  - gellert
+  - llewellyn
+  - slain
+  - mongoose
+  - dog
+  - conflict
+  - preserving
+  - pieces
+- type: ATU 207C
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bell
+  - justice
+  - atri
+  - intruder
+  - rope
+  - steed
+  - hempen
+  - appeal
+  - roman
+  - scant
+  - immediate
+  - loudly
+  - station
+  - noted
+  - emperor's
+  - coiled
+- type: ATU 214A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - camel's
+  - jackal
+  - nephew
+  - camel
+  - devouring
+  - wander
+  - eaten
+  - sing
+  - sung
+  - verse
+  - shell
+  - seized
+  - roll
+  - uncle
+  - ass
+  - run
+- type: ATU 225
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - tortoise
+  - eagle
+  - sankata
+  - vikata
+  - ends
+  - flight
+  - crow's
+  - stick
+  - chattering
+  - nature
+  - ducks
+  - air
+  - friends
+  - fables
+  - seizing
+  - shell
+- type: ATU 231
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - crab
+  - fishes
+  - pond
+  - fish
+  - heron
+  - claws
+  - crane
+  - net
+  - fishermen
+  - neck
+  - heron's
+  - shoal
+  - lake
+  - number
+  - pincers
+  - bones
+- type: ATU 237
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - parrot
+  - feathers
+  - bald
+  - eel
+  - otter
+  - magpie
+  - cage
+  - headed
+  - telling
+  - observing
+  - excuse
+  - scolded
+  - shop
+  - master
+  - forth
+  - bird
+- type: ATU 243A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - potthapada
+  - radha
+  - brahmin's
+  - parrots
+  - anecdotes
+  - brahmin
+  - bodhisatta
+  - parrot
+  - brahmadatta
+  - benares
+  - fables
+  - wickedness
+  - reported
+  - peace
+  - charge
+  - collection
+- type: ATU 244
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - jackdaw
+  - plumes
+  - jackal
+  - jackals
+  - borrowed
+  - appoint
+  - dyer
+  - elect
+  - jay
+  - strutting
+  - peacock
+  - plumage
+  - dye
+  - dyed
+  - jupiter
+  - tigers
+- type: ATU 247
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - offspring
+  - woe
+  - jupiter
+  - brood
+  - ugliest
+  - mine
+  - prettiest
+  - crows
+  - hideous
+  - thinks
+  - ones
+  - ugly
+  - nest
+  - bird
+  - birds
+  - gods
+- type: ATU 275
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - race
+  - tortoise
+  - run
+  - started
+  - slow
+  - start
+  - won
+  - bet
+  - hare
+  - win
+  - wager
+  - goal
+  - challenged
+  - turtle
+  - victory
+  - faster
+- type: ATU 278
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - surface
+  - pool
+  - frog
+  - marsh's
+  - novelties
+  - perfidious
+  - pounces
+  - rapping
+  - rotund
+  - scorpion
+  - scrunch
+  - squarely
+  - towed
+  - undismayed
+  - kite's
+  - lounging
+- type: ATU 278A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - frogs
+  - refuge
+  - remove
+  - abode
+  - fail
+  - pond
+  - lake
+  - danger
+  - greater
+  - fish
+  - wise
+  - food
+  - hard
+  - passed
+  - death
+- type: ATU 280A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - ants
+  - ant
+  - grasshopper
+  - fable
+  - summer
+  - winter
+  - season
+  - firm
+  - industrious
+  - accidents
+  - prodigality
+  - vigour
+  - distributing
+  - infirmity
+  - profuse
+  - rational
+- type: ATU 285A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - forget
+  - accident
+  - revenge
+  - serpent
+  - forgive
+  - reason
+  - taught
+  - loss
+  - sorrow
+  - fresh
+  - rage
+  - sons
+  - blow
+  - died
+  - milk
+  - surely
+- type: ATU 295
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - coal
+  - brook
+  - reise
+  - straw
+  - seam
+  - entitled
+  - walkway
+  - thread
+  - bean
+  - berlin
+  - burned
+  - slid
+  - walk
+  - bridge
+  - beans
+  - misfortune
+- type: ATU 298
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - traveller
+  - wind
+  - disputed
+  - sun
+  - sky
+  - sweat
+  - blew
+  - cloud
+  - blow
+  - cloak
+  - thunder
+  - powerful
+  - force
+  - summer
+  - rain
+  - begin
+- type: ATU 303
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fisherman's
+  - netted
+  - pinned
+  - pups
+  - unfairly
+  - colts
+  - foaled
+  - ravished
+  - tracked
+  - petrified
+  - insides
+  - lied
+  - shortcut
+  - steward
+  - twin
+  - unjustly
+- type: ATU 306
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - invisible
+  - dancing
+  - princesses
+  - danced
+  - discover
+  - followed
+  - music
+  - dance
+  - worn
+  - twelve
+  - daughters
+  - boat
+  - cup
+  - youngest
+  - wore
+  - sounded
+- type: ATU 310
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - tower
+  - beauty
+  - ladder
+  - fugitives
+  - innocently
+  - tresses
+  - lover
+  - hair
+  - hatred
+  - witch's
+  - named
+  - climb
+  - hid
+  - parrot
+  - promises
+  - rope
+- type: ATU 311
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sisters
+  - forbidden
+  - rooms
+  - keys
+  - daughters
+  - sister
+  - eldest
+  - youngest
+  - key
+  - opens
+  - blood
+  - second
+  - cleaning
+  - third
+  - chests
+  - inside
+- type: ATU 312
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sister
+  - quality
+  - don
+  - dat
+  - keys
+  - bluebeard
+  - singin
+  - company
+  - upstairs
+  - jus
+  - pant
+  - brothers
+  - bawl
+  - tol
+  - las
+  - deceitful
+- type: ATU 313
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - borer
+  - butting
+  - colder
+  - cranky
+  - drumhead
+  - gulps
+  - horseload
+  - lending
+  - mastermaid
+  - mastermaid's
+  - pitchforks
+  - plated
+  - shoveling
+  - spic
+  - thronged
+  - waltz
+- type: ATU 325
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - task
+  - curiosity
+  - pouring
+  - count
+  - servant
+  - lads
+  - read
+  - serve
+  - instant
+  - grains
+  - books
+  - passage
+  - sand
+  - appeared
+  - names
+  - thunder
+- type: ATU 327
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - children
+  - wood
+  - thickest
+  - cruel
+  - oven
+  - girl
+  - eaten
+  - stepmother
+  - rid
+  - witch
+  - stay
+  - brats
+  - woods
+  - wind
+  - wait
+  - cut
+- type: ATU 328
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - beanstalk
+  - harp
+  - jack's
+  - beans
+  - giant's
+  - jack
+  - selling
+  - paltry
+  - giant
+  - egg
+  - hen
+  - smell
+  - climbing
+  - ladder
+  - bags
+  - affectionate
+- type: ATU 332
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - doctor
+  - godfather
+  - cure
+  - patient
+  - person
+  - burning
+  - sick
+  - lights
+  - baptized
+  - death
+  - health
+  - lord
+  - recover
+  - ill
+  - godmother
+  - anoint
+- type: ATU 333
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - grandmother's
+  - grandmother
+  - wolf
+  - cake
+  - latch
+  - wolf's
+  - ears
+  - bed
+  - granny
+  - knocked
+  - wine
+  - hood
+  - girl
+  - bottle
+  - curtains
+  - swallowed
+- type: ATU 335
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - messengers
+  - ailments
+  - forewarn
+  - warning
+  - weak
+  - death
+  - sinful
+  - fever
+  - reminded
+  - promise
+  - pain
+  - deaf
+  - fate
+  - calls
+  - causing
+  - die
+- type: ATU 361
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - nails
+  - bearskin
+  - agreement
+  - devil
+  - youngest
+  - soldier
+  - wash
+  - seven
+  - inn
+  - daughters
+  - contract
+  - shaved
+  - bride's
+  - beard
+  - hair
+  - nearly
+- type: ATU 365
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - flood
+  - moonlight
+  - winter
+  - musket
+  - moon
+  - corpse
+  - ghost
+  - persecution
+  - coffin
+  - john
+  - lover
+  - doves
+  - overwhelmed
+  - traditions
+  - buried
+  - loved
+- type: ATU 366
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - grave
+  - churchyard
+  - bed
+  - ghost
+  - figure
+  - voice
+  - cupboard
+  - dug
+  - village
+  - opened
+  - afraid
+  - white
+  - fetch
+  - louder
+  - girl
+  - midnight
+- type: ATU 402
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - american
+  - camp
+  - society
+  - lore
+  - watched
+  - wives
+  - york
+  - law
+  - brothers
+  - bride
+  - columbia
+  - folk
+  - bear
+  - brides
+  - stay
+  - human
+- type: ATU 410
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - spindle
+  - spindles
+  - courtyard
+  - fairies
+  - disaster
+  - spinning
+  - tub
+  - curious
+  - embroidered
+  - spectacle
+  - distaff
+  - madam
+  - wonderfully
+  - flax
+  - tender
+  - hunting
+- type: ATU 425C
+  motifs:
+  - B640.1
+  propp_fragments:
+  - - M
+    - N
+    - Q
+  keywords:
+  - daughters
+  - youngest
+  - merchant
+  - sisters
+  - handsome
+  - garden
+  - oldest
+  - mirror
+  - prince
+  - enchanted
+  - sad
+  - promise
+  - journey
+  - father's
+  - everywhere
+  - roses
+- type: ATU 440
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - frog
+  - prince
+  - jeweled
+  - sang
+  - plate
+  - handsome
+  - bed
+  - enchanted
+  - arrived
+  - broken
+  - sleep
+  - bottom
+  - kingdom
+  - goggle
+  - indi
+  - rakshasi
+- type: ATU 441
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - monkey
+  - marry
+  - girl
+  - hedgehog
+  - pigs
+  - drove
+  - monkey's
+  - love
+  - bride
+  - prince
+  - marriage
+  - girl's
+  - daughters
+  - wedding
+  - rich
+  - shot
+- type: ATU 451
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - brothers
+  - sister
+  - shirts
+  - sons
+  - wicked
+  - boys
+  - beds
+  - joy
+  - innocent
+  - birth
+  - flying
+  - handsome
+  - children
+  - rushing
+  - mistake
+  - kissed
+- type: ATU 480
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - stepmother
+  - girl
+  - sister
+  - opened
+  - pretty
+  - cow
+  - bag
+  - gold
+  - hated
+  - stepdaughter
+  - toads
+  - filled
+  - yellow
+  - wash
+  - touched
+  - holle
+- type: ATU 500
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - singing
+  - spin
+  - spinning
+  - guess
+  - dwarf
+  - flax
+  - wheel
+  - girl
+  - spun
+  - within
+  - joy
+  - happily
+  - tomorrow
+  - humming
+  - helped
+  - jumping
+- type: ATU 502
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - knights
+  - cage
+  - confined
+  - army
+  - knight
+  - free
+  - steed
+  - kingdom
+  - rode
+  - prince
+  - enemy
+  - sword
+  - whilst
+  - oath
+  - won
+  - horse
+- type: ATU 503
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - hump
+  - dancing
+  - singing
+  - dance
+  - danced
+  - monday
+  - hunchback
+  - tuesday
+  - shelter
+  - dances
+  - fairies
+  - humps
+  - mountain
+  - wednesday
+  - wen
+  - companion
+- type: ATU 505
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - ship
+  - farewell
+  - chotei
+  - ivashka
+  - leaden
+  - meditated
+  - mowed
+  - onboard
+  - palisade
+  - ravensburg
+  - ripen
+  - salom
+  - salvos
+  - sila
+  - sila's
+  - squadrons
+- type: ATU 510A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fitted
+  - stepmother
+  - fit
+  - shoe
+  - slipper
+  - dress
+  - slippers
+  - sisters
+  - try
+  - foot
+  - fits
+  - prince
+  - sister
+  - ordered
+  - toes
+  - clothes
+- type: ATU 510B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - dresses
+  - dress
+  - ring
+  - marry
+  - ball
+  - danced
+  - servant
+  - finger
+  - golden
+  - prince
+  - beauty
+  - skin
+  - love
+  - cook
+  - fitted
+  - princess
+- type: ATU 545B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sends
+  - princess
+  - wealth
+  - palace
+  - belonged
+  - king's
+  - clothes
+  - horses
+  - belongs
+  - cat's
+  - majesty
+  - thanks
+  - arrange
+  - royal
+  - accompanied
+  - sheep
+- type: ATU 555
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - banks
+  - hut
+  - satisfied
+  - fishing
+  - drums
+  - counts
+  - trumpets
+  - servants
+  - blue
+  - appropriate
+  - tearing
+  - wants
+  - fisherman
+  - beginning
+  - smallest
+  - golden
+- type: ATU 562
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - tinderbox
+  - soldier's
+  - soldier
+  - princess
+  - pocket
+  - prison
+  - copper
+  - silver
+  - city
+  - soldiers
+  - command
+  - innkeeper
+  - disappeared
+  - peas
+  - gallows
+  - pulled
+- type: ATU 563
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - inn
+  - exchanged
+  - innkeeper
+  - bill
+  - mercy
+  - magic
+  - beaten
+  - stick
+  - thrashing
+  - dishes
+  - cheated
+  - animal
+  - relatives
+  - stole
+  - beat
+  - invite
+- type: ATU 565
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - salt
+  - grind
+  - grinding
+  - ship
+  - sank
+  - salty
+  - boarded
+  - sea
+  - overboard
+  - york
+  - deck
+  - mill
+  - grandmother
+  - ocean
+  - cabin
+  - thanked
+- type: ATU 570
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - hares
+  - flute
+  - hare
+  - directions
+  - blew
+  - counted
+  - kiss
+  - graze
+  - single
+  - princess
+  - sell
+  - hundred
+  - fulfill
+  - bringing
+  - disguise
+  - task
+- type: ATU 571B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - shame
+  - himphamp
+  - smith
+  - stuck
+  - forge
+  - naked
+  - stark
+  - fast
+  - smith's
+  - charm
+  - pull
+  - priest's
+  - hay
+  - within
+  - bed
+  - loose
+- type: ATU 592
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - dance
+  - play
+  - played
+  - playing
+  - thorns
+  - gallows
+  - hanged
+  - music
+  - stop
+  - danced
+  - hangman
+  - dancing
+  - merrily
+  - fiddle
+  - shot
+  - tune
+- type: ATU 613
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - blind
+  - conversation
+  - fortunate
+  - cured
+  - dew
+  - hungry
+  - king's
+  - brother
+  - flowed
+  - unfortunate
+  - therefore
+  - inhabitants
+  - gallows
+  - obtain
+  - cure
+  - money
+- type: ATU 650A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - wages
+  - strong
+  - laborers
+  - smithy
+  - trees
+  - roots
+  - blacksmith
+  - pulled
+  - finished
+  - four
+  - plowing
+  - coarsely
+  - plowshare
+  - knee
+  - smith
+  - shoulder
+- type: ATU 670
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - language
+  - understood
+  - cock
+  - wives
+  - laughed
+  - animals
+  - die
+  - mare
+  - dog
+  - beat
+  - knowledge
+  - master
+  - understand
+  - laugh
+  - peck
+  - carry
+- type: ATU 675
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cask
+  - figs
+  - sea
+  - ministers
+  - pregnant
+  - princess
+  - favor
+  - adrift
+  - councilors
+  - island
+  - raisins
+  - splendid
+  - unjust
+  - land
+  - amazement
+  - ship
+- type: ATU 700
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - thumb
+  - swallowed
+  - batter
+  - bigger
+  - tom
+  - bowl
+  - thieves
+  - frightened
+  - spider's
+  - father's
+  - thistle
+  - child
+  - boy
+  - arthur's
+  - spider
+  - tom's
+- type: ATU 704
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - petal
+  - sensitive
+  - princesses
+  - ambiguous
+  - banner
+  - blistered
+  - cooling
+  - delicata
+  - distorting
+  - featherbeds
+  - inconvenient
+  - jasmine
+  - lightninged
+  - moonbeams
+  - noiseless
+  - pestles
+- type: ATU 706
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - letter
+  - wrote
+  - birth
+  - maimed
+  - messenger
+  - chopped
+  - arms
+  - war
+  - hands
+  - wept
+  - queen
+  - grief
+  - child
+  - cut
+  - marry
+  - sleeping
+- type: ATU 709
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - keyhole
+  - jealousy
+  - alive
+  - poisoned
+  - bury
+  - hunting
+  - disobeyed
+  - begged
+  - stab
+  - doll
+  - peaceful
+  - stepmother
+  - arrayed
+  - fervently
+  - sewing
+  - kill
+- type: ATU 720
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - millstone
+  - millers
+  - bird
+  - bones
+  - sing
+  - gathered
+  - sister
+  - stewed
+  - lore
+  - brother
+  - flew
+  - singing
+  - slammed
+  - father's
+  - flashed
+  - london
+- type: ATU 726
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - age
+  - grandfather
+  - diet
+  - alive
+  - beard
+  - crying
+  - cradle
+  - chopping
+  - traveler
+  - information
+  - century
+  - parlor
+  - wrong
+  - aged
+  - rascal
+  - remarkable
+- type: ATU 737
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - eve
+  - future
+  - seed
+  - sow
+  - midnight
+  - hemp
+  - love
+  - scatter'd
+  - maid
+  - nuts
+  - christmas
+  - accent
+  - look'd
+  - midsummer
+  - rituals
+  - object
+- type: ATU 750A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - wishes
+  - nose
+  - pudding
+  - sausage
+  - wish
+  - fulfilled
+  - husband's
+  - noddle
+  - sooner
+  - state
+  - jan
+  - link
+  - ornament
+  - unsightly
+  - woodman
+  - advantage
+- type: ATU 756
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - confess
+  - cursed
+  - crusader
+  - demonic
+  - discourage
+  - forgives
+  - interpretations
+  - pastor's
+  - remorse
+  - sangerkrieg
+  - serene
+  - tannhauser
+  - urban
+  - wagner's
+  - wartburg
+  - welcomes
+- type: ATU 763
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - poisoned
+  - poison
+  - guard
+  - comrade
+  - slay
+  - died
+  - slew
+  - treasure
+  - disciples
+  - ate
+  - sirs
+  - corpses
+  - plotted
+  - gold
+  - quest
+  - whereby
+- type: ATU 777
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - dutchman
+  - jew
+  - ship
+  - wandering
+  - flying
+  - cape
+  - crew
+  - sailors
+  - port
+  - christ
+  - deck
+  - vessel
+  - weather
+  - superstition
+  - judgment
+  - account
+- type: ATU 779
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - grave
+  - switch
+  - reburied
+  - chopped
+  - finally
+  - punishment
+  - parents
+  - withdrew
+  - von
+  - church
+  - beat
+  - miracle
+  - discipline
+  - struck
+  - beneath
+  - emerged
+- type: ATU 779J*
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - imploring
+  - scooped
+  - squalling
+  - stuffing
+  - dishonor
+  - taper
+  - whirling
+  - foe
+  - friday
+  - combing
+  - reverence
+  - stuffed
+  - distaff
+  - forsooth
+  - clad
+  - flax
+- type: ATU 780
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bone
+  - shepherd
+  - buried
+  - bones
+  - sing
+  - brother
+  - sweet
+  - flute
+  - play
+  - sheep
+  - played
+  - killed
+  - reed
+  - flock
+  - rejoiced
+  - strains
+- type: ATU 782
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - barber
+  - reeds
+  - secret
+  - midas
+  - whispered
+  - ears
+  - march
+  - castellmarch
+  - lleyn
+  - meirchion
+  - barbers
+  - horse's
+  - schoolmaster
+  - ass
+  - shave
+  - anyone
+- type: ATU 800
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - admission
+  - tailor
+  - footstool
+  - hank
+  - saint
+  - peter
+  - happening
+  - benches
+  - heaven
+  - heaven's
+  - angered
+  - earth
+  - chairs
+  - stealing
+  - politely
+  - yarn
+- type: ATU 845
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - prayin
+  - ol
+  - stan
+  - call'd
+  - git
+  - gwine
+  - can't
+  - dey
+  - dat
+  - pray
+  - den
+  - low
+  - knocked
+  - exclaimed
+  - death
+  - please
+- type: ATU 850
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - guess
+  - birthmark
+  - suitors
+  - swineherd
+  - guessed
+  - pigs
+  - birthmarks
+  - piglet
+  - skirts
+  - princess
+  - piglets
+  - princess's
+  - mark
+  - lad
+  - breast
+  - sale
+- type: ATU 875
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - surrender
+  - weinsberg
+  - besieged
+  - knight's
+  - tears
+  - castle
+  - granted
+  - accepted
+  - shoulders
+  - mercy
+  - woman's
+  - touched
+  - remain
+  - carried
+  - women
+  - onto
+- type: ATU 882
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - betrayal
+  - courtroom
+  - drilled
+  - embroiled
+  - godspeed
+  - lovemaking
+  - peephole
+  - schemer
+  - supplications
+  - trunk's
+  - unheeded
+  - wrongful
+  - courtly
+  - devious
+  - fateful
+  - hip
+- type: ATU 888
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - parted
+  - prisoner
+  - prisoners
+  - foreign
+  - vowed
+  - news
+  - infidels
+  - played
+  - leading
+  - unfaithful
+  - greeted
+  - knight
+  - received
+  - miraculously
+  - pilgrim
+  - court
+- type: ATU 900
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - maids
+  - princess's
+  - beggar
+  - beggar's
+  - haughty
+  - kitchen
+  - princess
+  - earthenware
+  - bitterly
+  - soundly
+  - commanded
+  - reel
+  - bought
+  - floor
+  - handsome
+  - window
+- type: ATU 910B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - advice
+  - advices
+  - remembered
+  - road
+  - break
+  - loaf
+  - murderers
+  - wisdom
+  - foreign
+  - pair
+  - miles
+  - traveling
+  - contrary
+  - paid
+  - appointed
+  - families
+- type: ATU 920E
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - treasury
+  - rings
+  - islam
+  - judaism
+  - religions
+  - saladin
+  - christianity
+  - bequeathed
+  - muslims
+  - christians
+  - religion
+  - jews
+  - claims
+  - heirs
+  - loan
+  - reputation
+- type: ATU 926
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - buddha's
+  - child's
+  - bner
+  - buddha
+  - tra
+  - suck
+  - decision
+  - abide
+  - tank
+  - borne
+  - tender
+  - bathed
+  - bosom
+  - divide
+  - line
+  - bathe
+- type: ATU 954
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - robbers
+  - brother's
+  - robber
+  - dagger
+  - treasures
+  - counted
+  - piled
+  - sacks
+  - sew
+  - marked
+  - measure
+  - sewed
+  - closed
+  - vengeance
+  - borrowed
+  - rich
+- type: ATU 955
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - blood
+  - cannibal
+  - robber
+  - guests
+  - adjoining
+  - sweetheart
+  - bold
+  - lady
+  - tale
+  - visit
+  - loudly
+  - murdered
+  - bloodhound
+  - narrower
+  - gentleman
+  - dream
+- type: ATU 958E*
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - extinguish
+  - thieves
+  - candle
+  - lighted
+  - candlestick
+  - unborn
+  - burn
+  - thief
+  - wake
+  - burning
+  - fingers
+  - extinguished
+  - valuables
+  - hanged
+  - asleep
+  - anointed
+- type: ATU 980
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - grandfather
+  - boy
+  - blanket
+  - sackcloth
+  - age
+  - grandson
+  - father's
+  - cover
+  - man's
+  - wouldst
+  - table
+  - couch
+  - forsooth
+  - upper
+  - half
+  - dwell
+- type: ATU 980D
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - chicken
+  - toad
+  - roasted
+  - hid
+  - turtle
+  - table
+  - lid
+  - son's
+  - knocked
+  - visit
+  - jumped
+  - plate
+  - chest
+  - quickly
+  - pick
+  - ate
+- type: ATU 981
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - tradition
+  - famine
+  - olden
+  - nearing
+  - cellar
+  - cleverness
+  - advice
+  - aged
+  - forced
+  - die
+  - hid
+  - death
+  - seed
+  - wisdom
+  - custom
+  - age
+- type: ATU 982
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - gives
+  - chest
+  - keule
+  - coins
+  - son's
+  - sons
+  - children
+  - stones
+  - wooden
+  - suffers
+  - maintain
+  - mit
+  - box
+  - das
+  - wealthy
+  - cudgel
+- type: ATU 990
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sexton
+  - coffin
+  - shroud
+  - ring
+  - finger
+  - trance
+  - valuable
+  - staggered
+  - vault
+  - lady
+  - fainted
+  - grave
+  - helpless
+  - faint
+  - greedy
+  - lid
+- type: ATU 1030
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - turnips
+  - wheat
+  - crop
+  - stubble
+  - harvest
+  - tops
+  - grain
+  - grows
+  - corn
+  - share
+  - scythe
+  - potatoes
+  - sown
+  - ripened
+  - year
+  - planted
+- type: ATU 1137
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - mysel
+  - fairies
+  - thomas
+  - mill
+  - fire
+  - hot
+  - ainsel
+  - balfour
+  - sel
+  - yoursel
+  - what's
+  - shrill
+  - squeal
+  - english
+  - self
+  - goblin
+- type: ATU 1157
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - gun
+  - arfon
+  - dafydd
+  - diawl
+  - fechan
+  - gardening
+  - llanfair
+  - protruding
+  - rhiwgyfylchi
+  - sion's
+  - trigger
+  - welshman
+  - whiff
+  - throat
+  - stupid
+  - basting
+- type: ATU 1161
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bear's
+  - bear
+  - trainer
+  - troll
+  - cat
+  - trolls
+  - miller
+  - mill
+  - kitty
+  - eve
+  - christmas
+  - kobold
+  - oven
+  - ones
+  - move
+  - holidays
+- type: ATU 1174
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sand
+  - rope
+  - devil
+  - ropes
+  - task
+  - employing
+  - scott
+  - michael
+  - pact
+  - build
+  - endless
+  - fulfill
+  - version
+  - square
+  - sea
+  - accomplished
+- type: ATU 1175
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - curly
+  - straighten
+  - anvil
+  - mow
+  - faced
+  - hairs
+  - hammer
+  - celebrating
+  - lapsed
+  - personally
+  - predetermined
+  - clover
+  - complete
+  - hair
+  - straight
+  - tricked
+- type: ATU 1176
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - devil
+  - pact
+  - knot
+  - mightily
+  - task
+  - fart
+  - hell
+  - tailor's
+  - tie
+  - wind
+  - able
+  - hauled
+  - tavern
+  - broke
+  - feather
+  - fulfill
+- type: ATU 1191
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bridge
+  - build
+  - devil
+  - builder
+  - devil's
+  - across
+  - legend
+  - cross
+  - river
+  - building
+  - rooster
+  - outwitted
+  - complete
+  - construction
+  - built
+  - bridges
+- type: ATU 1215
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - donkey's
+  - rides
+  - lout
+  - donkey
+  - group
+  - alongside
+  - pole
+  - please
+  - opinion
+  - likewise
+  - walk
+  - boy
+  - isn't
+  - everyone
+  - shoulders
+  - makes
+- type: ATU 1287
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - counted
+  - count
+  - omitting
+  - missing
+  - foolishness
+  - counting
+  - eleven
+  - company
+  - men
+  - village
+  - twelve
+  - number
+  - sir
+  - five
+  - brother
+  - four
+- type: ATU 1288A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - asses
+  - counted
+  - thereupon
+  - johha
+  - recounting
+  - remounted
+  - solved
+  - tally
+  - mounted
+  - dismounting
+  - faulty
+  - absorbed
+  - destination
+  - disconcerted
+  - racing
+  - obliging
+- type: ATU 1317
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - trunk
+  - elephant
+  - blind
+  - pillar
+  - dispute
+  - winnowing
+  - mortar
+  - tusks
+  - fourth
+  - fan
+  - felt
+  - disputing
+  - men
+  - sixth
+  - jar
+  - belly
+- type: ATU 1319
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - pumpkin
+  - egg
+  - hatch
+  - hare
+  - foal
+  - pumpkins
+  - eggs
+  - mare's
+  - rolled
+  - hill
+  - melon
+  - hatching
+  - brush
+  - slope
+  - mule
+  - seeds
+- type: ATU 1335A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - reflection
+  - damaged
+  - disagreeably
+  - duncker
+  - rambled
+  - webber
+  - weimar
+  - clouston
+  - hodscha
+  - ipswich
+  - moon's
+  - noodles
+  - moon
+  - ralston
+  - draw
+  - simpletons
+- type: ATU 1342
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - satyr
+  - blew
+  - cool
+  - cold
+  - hot
+  - blows
+  - breath
+  - fingers
+  - mouth
+  - blowing
+  - soup
+  - shelter
+  - warm
+  - peasant
+  - taking
+  - blow
+- type: ATU 1343
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - comrade
+  - boys
+  - limping
+  - legged
+  - hanging
+  - hang
+  - hare
+  - playing
+  - latter
+  - number
+  - ago
+  - field
+  - already
+  - others
+  - passed
+- type: ATU 1351
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - wager
+  - speaks
+  - speak
+  - silence
+  - word
+  - spoke
+  - bar
+  - mute
+  - pan
+  - exclaimed
+  - neither
+  - entered
+  - neighbor
+  - agreed
+  - aha
+  - shut
+- type: ATU 1353
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - discord
+  - intends
+  - razor
+  - throat
+  - slit
+  - pole
+  - hairs
+  - leather
+  - pair
+  - quarrel
+  - sow
+  - devil
+  - red
+  - tonight
+  - adam's
+  - beanpole
+- type: ATU 1362
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - melted
+  - abroad
+  - voyages
+  - absence
+  - merchant
+  - hot
+  - child
+  - inquiring
+  - snow
+  - months
+  - voyage
+  - boy
+  - infant
+  - sun
+  - surprised
+  - sea
+- type: ATU 1365
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - drowned
+  - contrary
+  - river
+  - stream
+  - scissors
+  - she'll
+  - streame
+  - thumbnails
+  - upstream
+  - lice
+  - shears
+  - float
+  - threat
+  - instance
+  - shows
+  - rope
+- type: ATU 1377
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - lament
+  - bolted
+  - locked
+  - awake
+  - conclude
+  - grievously
+  - practices
+  - drunken
+  - splash
+  - punishment
+  - beseech
+  - threatened
+  - declined
+  - doors
+  - degree
+  - continuing
+- type: ATU 1381
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - crazy
+  - bought
+  - secret
+  - raining
+  - village
+  - rolls
+  - 'true'
+  - rained
+  - money
+  - rupees
+  - drinks
+  - can't
+  - peasant's
+  - truth
+  - treasure
+  - fat
+- type: ATU 1381D
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - assembles
+  - credibly
+  - evacuated
+  - expurgates
+  - layman
+  - trepidation
+  - alarming
+  - assembling
+  - auditor
+  - cloister
+  - errors
+  - maxim
+  - pestilent
+  - voided
+  - affect
+  - prodigious
+- type: ATU 1383
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - woke
+  - asleep
+  - slept
+  - rid
+  - knocked
+  - window
+  - storehouse
+  - whether
+  - knocks
+  - wail
+  - convince
+  - loudly
+  - worked
+  - hemp
+  - walks
+  - step
+- type: ATU 1408
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bung
+  - churned
+  - disastrous
+  - hjemme
+  - mannen
+  - routing
+  - stelle
+  - webb
+  - breadths
+  - haymaking
+  - jobs
+  - lengths
+  - oatmeal
+  - skulle
+  - upsetting
+  - asbja
+- type: ATU 1415
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cheese
+  - cow
+  - goose
+  - sty
+  - roast
+  - butter
+  - bargain
+  - driving
+  - refresh
+  - bacon
+  - withered
+  - fat
+  - exchanged
+  - homewards
+  - capital
+  - bet
+- type: ATU 1422
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - parrot
+  - cage
+  - lightning
+  - thunder
+  - rain
+  - hath
+  - harem
+  - parrot's
+  - lover
+  - absence
+  - entertained
+  - truth
+  - accused
+  - didst
+  - thereof
+  - thine
+- type: ATU 1423
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - lover
+  - climb
+  - husband's
+  - liest
+  - marids
+  - pleasuring
+  - sayst
+  - endure
+  - climbed
+  - abounding
+  - infidelity
+  - jinn
+  - sawest
+  - aileth
+  - separation
+  - strumpet
+- type: ATU 1430
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sell
+  - buy
+  - eggs
+  - chickens
+  - honey
+  - cows
+  - market
+  - goats
+  - musing
+  - dirhams
+  - oil
+  - raise
+  - money
+  - milk
+  - lambs
+  - staff
+- type: ATU 1451
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - industrious
+  - flax
+  - spun
+  - rind
+  - spinning
+  - choose
+  - sisters
+  - distaff
+  - errand
+  - invited
+  - important
+  - bride
+  - bye
+  - cheese
+  - key
+  - test
+- type: ATU 1540
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - horse
+  - paradise
+  - rode
+  - heaven
+  - ride
+  - paris
+  - saddled
+  - clothes
+  - send
+  - dear
+  - money
+  - mounted
+  - lot
+  - road
+  - ago
+  - stupidity
+- type: ATU 1548
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - potatoes
+  - broth
+  - tramp
+  - soup
+  - economical
+  - boil
+  - tasted
+  - operation
+  - beggar
+  - pot
+  - haven't
+  - freshly
+  - vegetables
+  - bacon
+  - barley
+  - starving
+- type: ATU 1558
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - nasreddin
+  - hodja
+  - dhoti
+  - germany's
+  - loincloth
+  - pelisse
+  - prostrated
+  - salaamed
+  - suprise
+  - waistcloth
+  - wheedling
+  - coat
+  - counterparts
+  - eulenspiegel
+  - giufa
+  - italian
+- type: ATU 1562A
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - trousers
+  - masters
+  - engaged
+  - barnacle
+  - cockalorum
+  - crackers
+  - evangelist
+  - gropus
+  - hobbles
+  - mungo
+  - permoumadam
+  - pondalorum
+  - potago
+  - simminy
+  - squibs
+  - struntifers
+- type: ATU 1586
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fly
+  - flies
+  - nose
+  - kill
+  - blow
+  - judge
+  - judge's
+  - foolish
+  - settled
+  - companions
+  - spot
+  - killing
+  - meanwhile
+  - lighted
+  - struck
+  - missing
+- type: ATU 1592
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - merchant
+  - mice
+  - iron
+  - elephant
+  - merchant's
+  - pounds
+  - granary
+  - safekeeping
+  - restored
+  - scales
+  - theft
+  - boy
+  - bathe
+  - carry
+  - carried
+  - yesterday
+- type: ATU 1592B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cauldron
+  - saucepan
+  - cogia
+  - utensil
+  - owner
+  - separate
+  - borrowed
+  - copper
+  - neighbor
+  - possession
+  - aksehir
+  - chagrin
+  - chotza
+  - deen
+  - eddin
+  - hamilton
+- type: ATU 1620
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - silk
+  - weave
+  - illegitimate
+  - looms
+  - paintings
+  - cloth
+  - bastard
+  - weavers
+  - wedlock
+  - praise
+  - praising
+  - recalled
+  - woven
+  - thread
+  - pattern
+  - practice
+- type: ATU 1626
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - angels
+  - dream
+  - hell
+  - marvelous
+  - gates
+  - heaven
+  - dreams
+  - arose
+  - sleep
+  - awoke
+  - loaf
+  - throne
+  - dreamed
+  - companion
+  - pilgrimage
+  - jesus
+- type: ATU 1641
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - stolen
+  - thief
+  - thieves
+  - search
+  - presented
+  - guilty
+  - servant
+  - referred
+  - paper
+  - plate
+  - inside
+  - test
+  - servants
+  - palace
+  - ring
+  - book
+- type: ATU 1641C
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cowbelliantus
+  - deafened
+  - fundamental
+  - gibberish
+  - harangue
+  - interpret
+  - jabber
+  - munch
+  - perchnosius
+  - ponder
+  - professors
+  - risks
+  - twigmuntus
+  - apprehend
+  - complicated
+  - headless
+- type: ATU 1645
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - dream
+  - dreamed
+  - bridge
+  - treasure
+  - dreams
+  - dug
+  - pot
+  - inscription
+  - gold
+  - stranger
+  - dreamt
+  - fortune
+  - dig
+  - described
+  - latin
+  - buried
+- type: ATU 1645B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - mark
+  - abominably
+  - cack
+  - muck
+  - turd
+  - cognizance
+  - dream
+  - awaking
+  - location
+  - stench
+  - awakening
+  - bowels
+  - loosened
+  - hodja
+  - mess
+  - filth
+- type: ATU 1655
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cent
+  - chance
+  - pea
+  - ate
+  - killed
+  - eaten
+  - tied
+  - offer
+  - road
+  - picked
+  - river
+  - credit
+  - tavern
+  - pay
+  - journey
+  - bought
+- type: ATU 1675
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - educated
+  - inherit
+  - position
+  - heir
+  - paid
+  - acquiesce
+  - admi
+  - azimgurh
+  - bated
+  - bunaya
+  - deta
+  - dhobi
+  - earnestness
+  - fees
+  - gesticulating
+  - gudhaa
+- type: ATU 1676
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - frighten
+  - crucifix
+  - wreath
+  - ghostly
+  - smithy
+  - graveyard
+  - shroud
+  - blacksmith
+  - headlong
+  - sheet
+  - stepped
+  - century
+  - white
+  - public
+  - rewarded
+  - ghost
+- type: ATU 1678
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - geese
+  - require
+  - amazement
+  - asinaio
+  - balducci
+  - bolognese
+  - consummating
+  - distractions
+  - dutifully
+  - endeavours
+  - filippo
+  - florence
+  - initiated
+  - interlocutor
+  - moiled
+  - orifice
+- type: ATU 1696
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - funeral
+  - sheep's
+  - cabbage
+  - fool
+  - stupid
+  - boy
+  - sticking
+  - skinning
+  - trailed
+  - bawling
+  - mutton
+  - thrash
+  - soul
+  - bitch
+  - butcher's
+  - cap
+- type: ATU 1730
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - suitors
+  - robe
+  - knock
+  - cabinet's
+  - chisel
+  - compartment
+  - compartments
+  - convents
+  - costumed
+  - encouragement
+  - entrapped
+  - forceful
+  - guaranteed
+  - hesitatingly
+  - increasingly
+  - lowermost
+- type: ATU 1741
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - invite
+  - guest
+  - sharpening
+  - meant
+  - taste
+  - visitor
+  - cleaned
+  - running
+  - jug
+  - least
+  - meal
+  - appetite
+  - tasted
+  - roast
+  - crying
+  - dinner
+- type: ATU 1791
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - nuts
+  - graveyard
+  - cracking
+  - porch
+  - sexton
+  - dividin
+  - churchyard
+  - sheep
+  - fat
+  - cripple
+  - steal
+  - parson
+  - cracked
+  - fast
+  - bag
+  - dropped
+- type: ATU 1889B
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - grabbed
+  - cannstatt
+  - comun
+  - cougar
+  - cougars
+  - defenceless
+  - disengage
+  - doggone
+  - eared
+  - intrails
+  - keerful
+  - lickety
+  - mechanical
+  - ogling
+  - quickern
+  - squeak
+- type: ATU 1965
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - blind
+  - hare
+  - dumb
+  - pocket
+  - naked
+  - shoot
+  - fourth
+  - basket
+  - shot
+  - remembered
+  - sons
+  - passing
+  - third
+  - bottom
+  - london
+  - picked
+- type: ATU 2015
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bleated
+  - espen
+  - finn
+  - throttle
+  - tussock
+  - hammers
+  - nanny
+  - throttled
+  - blunt
+  - bullets
+  - bristles
+  - skinny
+  - crush
+  - hammered
+  - kittens
+  - april
+- type: ATU 2022
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - creak
+  - feathers
+  - hops
+  - slamming
+  - creaking
+  - cuckoo
+  - vat
+  - slam
+  - grieving
+  - corn
+  - brewing
+  - lamenting
+  - sweep
+  - plucking
+  - drowned
+  - what's
+- type: ATU 2025
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - bake
+  - pancake
+  - pan
+  - fox
+  - wee
+  - jumped
+  - after't
+  - bakit
+  - flails
+  - snappit
+  - washers
+  - barn
+  - awa
+  - baith
+  - harden
+  - threshers
+- type: ATU 2030
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - quench
+  - gnaw
+  - hang
+  - milk
+  - bite
+  - burn
+  - winna
+  - rope
+  - smith
+  - brig
+  - hersel
+  - ony
+  - gie
+  - hame
+  - cat
+  - kid
+- type: ATU 2031C
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - cloud
+  - rat
+  - powerful
+  - wind
+  - sun
+  - proud
+  - rats
+  - cover
+  - mountain
+  - resist
+  - rays
+  - mouse
+  - mightiest
+  - stronger
+  - crowell
+  - holes
+- type: ATU 2032
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - baker
+  - nuts
+  - cure
+  - anyplace
+  - collier
+  - heals
+  - mattock
+  - cock
+  - bakery
+  - cent
+  - deliberated
+  - maker
+  - woodman
+  - almonds
+  - pastry
+  - sexton's
+- type: ATU 2034F
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - fuel
+  - cakes
+  - triumphantly
+  - oblige
+  - basketful
+  - razor
+  - cutting
+  - barber
+  - kindness
+  - grandmother
+  - easily
+  - dry
+  - bake
+  - sell
+  - thorn
+  - stick
+- type: ATU 2035
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - crow'd
+  - crumpled
+  - tatter'd
+  - toss'd
+  - milk'd
+  - kill'd
+  - malt
+  - nineteenth
+  - morn
+  - shaven
+  - shorn
+  - forlorn
+  - waked
+  - nursery
+  - edited
+  - worried
+- type: ATU 2043
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - dialogue
+  - clenched
+  - quenched
+  - fists
+  - where's
+  - fist
+  - butcher
+  - cat's
+  - nuts
+  - knock
+  - ans
+  - elevated
+  - ensues
+  - eracking
+  - fire's
+  - grins
+- type: ATU 2250
+  motifs: []
+  propp_fragments: []
+  keywords:
+  - sheep
+  - tale
+  - storyteller
+  - key
+  - rains
+  - cross
+  - shepherd
+  - crossed
+  - countryman
+  - endless
+  - chest
+  - bridge
+  - swollen
+  - keyhole
+  - fortunately
+  - narrow

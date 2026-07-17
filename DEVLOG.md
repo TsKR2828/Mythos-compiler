@@ -13,7 +13,7 @@
 | 檔案 | SHA256 | 來源 | 登記日 |
 | --- | --- | --- | --- |
 | tmi.csv | deff145d441ae395066798a0466dab18f18a888ffa64b974dfea6db2c00504cb | github.com/KatjaMellmann/TMI_as_CSV (CC BY 4.0) | 2026-07-15
-
+aft.csv | 5214f213b2ef99dded16fcd4f5fca9b1e2c0675aff99ea475b1839c21f441ba1 | github.com/j-hagedorn/trilogy (CC BY-NC-SA 4.0 從嚴認定) | 2026-07-17
 ### Spec freeze
 
 - [ ] spec v1.0 審閱完成，正式凍結（凍結後改動走版本號 v1.1+，並在此記錄變更原因）
@@ -42,3 +42,5 @@
 
 | 編號 | 規格章節 | 裁決 | 裁決人 | 是否觸發 spec 修訂 |
 | --- | --- | --- | --- | --- |
+BLOCKED-1 | §6.3 | 裁決成立:重複組 6 非 7、檔案無 BOM。規格作者計數錯誤 | Fable(已獨立複驗) | 是 → spec v1.1
+Spec v1.0 → v1.1(2026-07-17):§6.3 資料勘誤 ×2 + P0-04 數字修正,詳規格檔修訂紀錄

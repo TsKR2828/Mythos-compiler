@@ -1,8 +1,31 @@
-"""L2 public boundary reserved for R2 (§7, §12)."""
+"""Public L2 morphology boundary (§7, §12)."""
 
-from typing import NoReturn
+from mythos.morphology.atu_classifier import (
+    AtuRule,
+    AtuWeights,
+    ClassifierConfig,
+    RuleBasedAtuClassifier,
+    classifier_config_from_data,
+    load_classifier_config,
+)
+from mythos.morphology.motif_store import AnnotationStore
+from mythos.morphology.propp import (
+    PROPP_CODES,
+    PROPP_FUNCTION_COUNT,
+    ProppValidation,
+    validate_propp_sequence,
+)
 
-
-def not_available_in_r1() -> NoReturn:
-    raise NotImplementedError("morphology is R2 scope; see specification §7 and §12")
-
+__all__ = [
+    "AnnotationStore",
+    "AtuRule",
+    "AtuWeights",
+    "ClassifierConfig",
+    "PROPP_CODES",
+    "PROPP_FUNCTION_COUNT",
+    "ProppValidation",
+    "RuleBasedAtuClassifier",
+    "classifier_config_from_data",
+    "load_classifier_config",
+    "validate_propp_sequence",
+]

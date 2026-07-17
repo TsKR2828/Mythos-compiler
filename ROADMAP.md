@@ -1,15 +1,15 @@
 # Mythos Compiler — Roadmap
 
-規格：`mythos-compiler-spec-v1.0.md`（唯一真相來源）
+規格：`mythos-compiler-spec-v1.2.md`（本輪唯一真相來源）
 流程：Codex 實作 → push → Fable 沙盒獨立驗收 → DEVLOG 記錄判決
 
 ## 輪次狀態
 
 | 輪次 | 範圍 | 狀態 | Fable 判決 |
 | --- | --- | --- | --- |
-| R0 | 前置：spec freeze、repo 建立、input 檔 checksum 登記 | 🔄 進行中 | — |
-| R1 | L0+L1：schemas、SQLite、四個匯入器、切分、lint、validate/stats/ingest CLI | ⬜ 未開始 | — |
-| R2 | L2：Propp 驗證器、ATU 判定器、golden corpus、baseline 報告 | ⬜ 未開始 | — |
+| R0 | 前置：spec freeze、repo 建立、input 檔 checksum 登記 | ✅ 收貨 | 前置完成 |
+| R1 | L0+L1：schemas、SQLite、四個匯入器、切分、lint、validate/stats/ingest CLI | ✅ 收貨 | Fable 2026-07-17 收貨 |
+| R2 | L2：Propp 驗證器、ATU 判定器、golden corpus、baseline 報告 | 🔍 待驗收 | 等待 Fable 外部驗收 |
 | R3 | L3：區間代數、temporal 查詢、culture_area 索引、SLICE | ⬜ 未開始 | — |
 | R4 | L4+L5：DSL 四動詞、報告輸出、CLI 整合、全量 conformance | ⬜ 未開始 | — |
 

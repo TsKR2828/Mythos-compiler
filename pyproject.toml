@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mythos-compiler"
-version = "0.1.0"
+version = "0.2.0"
 description = "Cross-cultural mythology and ritual corpus compiler"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,6 +12,7 @@ dependencies = [
   "jsonschema>=4.23,<5",
   "lxml>=5.3,<7",
   "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
 ]
 
 [project.optional-dependencies]
@@ -38,7 +39,6 @@ source = ["mythos"]
 omit = [
   "src/mythos/cli.py",
   "src/mythos/__main__.py",
-  "src/mythos/morphology/*",
   "src/mythos/spacetime/*",
   "src/mythos/compare/*",
 ]

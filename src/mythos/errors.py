@@ -24,3 +24,10 @@ class MotifChecksumError(MythosError):
 class SourceFormatError(MythosError):
     """A source file cannot be parsed without inventing information."""
 
+
+class MorphologyError(MythosError):
+    """An L2 annotation or classifier request is invalid."""
+
+
+class GoldenChecksumError(MorphologyError):
+    """The AFT golden source does not match the registered checksum."""

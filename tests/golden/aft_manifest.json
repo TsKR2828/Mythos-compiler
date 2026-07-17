@@ -1,0 +1,203 @@
+{
+  "counts": {
+    "distinct_atu_types": 182,
+    "eligible_rows": 1492,
+    "excluded_rows": 26,
+    "source_rows": 1518
+  },
+  "eligibility": {
+    "atu_id_pattern": "^[0-9]+[A-Z]?\\*?$",
+    "minimum_trimmed_text_characters": 300
+  },
+  "excluded": [
+    {
+      "atu_id": "280A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 53
+    },
+    {
+      "atu_id": "280A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 57
+    },
+    {
+      "atu_id": "280A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 60
+    },
+    {
+      "atu_id": "1558",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 274
+    },
+    {
+      "atu_id": "366",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 288
+    },
+    {
+      "atu_id": "113A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 331
+    },
+    {
+      "atu_id": "1288A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 499
+    },
+    {
+      "atu_id": "278A",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 567
+    },
+    {
+      "atu_id": "1676",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 576
+    },
+    {
+      "atu_id": "958E*",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 633
+    },
+    {
+      "atu_id": "1965",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 745
+    },
+    {
+      "atu_id": "500",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 807
+    },
+    {
+      "atu_id": "980",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 857
+    },
+    {
+      "atu_id": "980",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 862
+    },
+    {
+      "atu_id": "1362",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1080
+    },
+    {
+      "atu_id": "1548",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1113
+    },
+    {
+      "atu_id": "275",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1187
+    },
+    {
+      "atu_id": "2250",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1253
+    },
+    {
+      "atu_id": "2250",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1260
+    },
+    {
+      "atu_id": "592",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1354
+    },
+    {
+      "atu_id": "845",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1362
+    },
+    {
+      "atu_id": "845",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1363
+    },
+    {
+      "atu_id": "737",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1369
+    },
+    {
+      "atu_id": "737",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1375
+    },
+    {
+      "atu_id": "700",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1453
+    },
+    {
+      "atu_id": "700",
+      "reasons": [
+        "short_text"
+      ],
+      "source_row": 1455
+    }
+  ],
+  "fixture_file": "aft_golden.jsonl",
+  "fixture_sha256": "811fbf26fd64c1cd5a2892902d9e33b27b6b4cdfa88d91a09935019964f87bfb",
+  "license": "CC BY-NC-SA 4.0",
+  "source_file": "input/golden_source/aft.csv",
+  "source_sha256": "5214f213b2ef99dded16fcd4f5fca9b1e2c0675aff99ea475b1839c21f441ba1",
+  "spec_reference": "mythos-compiler-spec-v1.2.md §7.4",
+  "version": "1.0"
+}

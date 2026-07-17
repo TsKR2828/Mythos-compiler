@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0] - 2026-07-17
+
+### R2
+
+- 實作 `src/mythos/morphology/`：Propp 31 功能受控詞彙、UP/DOWN 內部格式、非法拒收與非阻擋順序警告。
+- 實作 human/machine annotation layer 儲存與檢索；ATU classifier 絕不覆寫人工 motif、Propp 或 ATU。
+- 實作三通道 ATU rule-based scorer：motif、Propp fragment、FTS5 keyword；候選最多五筆且皆附 basis，低於門檻輸出 unclassified。
+- 加入 AFT checksum-gated golden builder，產出 1,492 則 `tests/golden` fixtures；26 則短文排除，守恆 1,492 + 26 = 1,518，182 型別。
+- 加入 108 組 grid search 與可重現 `reports/atu_baseline.md`；top-1 83.6461%、top-3 91.0188%、unclassified 0%。
+- 把 `mythos annotate propp|motif|atu` 與 `mythos classify atu` 由 placeholder 接上 L2，版本提升至 0.2.0。
+- 新增 23 項 R2 測試；全套 86 passed，coverage 91.78%，strict mypy、layering、dependency 與 R1 schema manifest 比對全綠。
+- 新增 `reports/round_2_conformance.md` 與三項真實紅→綠 `reports/round_2_mutations.md`。
+
 ## [0.1.0] - 2026-07-16
 
 ### R1

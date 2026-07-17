@@ -8,6 +8,7 @@ from typing import Any
 
 from mythos.corpus.importers.motif_index import ALLOWED_CHAPTERS, REGISTERED_TMI_SHA256
 from mythos.corpus.lint import lint_entry
+from mythos.morphology import validate_propp_sequence
 from mythos.storage.database import DATABASE_SCHEMA_VERSION, Database
 
 
@@ -86,6 +87,22 @@ def validate_all(database: Database) -> dict[str, Any]:
         for finding in findings:
             if finding.severity == "error":
                 _record_error(errors, "entry", str(row["entry_id"]), finding.message)
+        if value.get("entry_type") == "narrative" and isinstance(
+            value.get("propp_sequence"), list
+        ):
+            try:
+                propp_validation = validate_propp_sequence(value["propp_sequence"])
+            except Exception as error:
+                _record_error(errors, "propp", str(row["entry_id"]), error)
+            else:
+                for violation in propp_validation.order_violations:
+                    warnings.append(
+                        {
+                            "area": "propp_order",
+                            "id": str(row["entry_id"]),
+                            "message": str(violation.as_dict(display=True)),
+                        }
+                    )
 
     motif_codes = {str(row["motif_code"]) for row in motifs}
     for row in motifs:

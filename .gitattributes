@@ -12,3 +12,7 @@
 
 # The registered checksum is over the exact upstream byte stream.
 input/motif_index/tmi.csv -text
+input/golden_source/aft.csv -text
+
+# The manifest records the exact generated JSONL byte stream.
+tests/golden/aft_golden.jsonl -text

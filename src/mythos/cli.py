@@ -6,6 +6,7 @@ import argparse
 import json
 import sqlite3
 import sys
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -19,7 +20,8 @@ from mythos.corpus.lint import lint_entry
 from mythos.errors import MythosError
 from mythos.ids import new_id
 from mythos.jsonutil import iso_now
-from mythos.morphology import not_available_in_r1 as morphology_not_available
+from mythos.morphology import AnnotationStore, RuleBasedAtuClassifier
+from mythos.morphology.propp import display_propp_code, validate_propp_sequence
 from mythos.paths import database_path, project_root
 from mythos.spacetime import not_available_in_r1 as spacetime_not_available
 from mythos.storage.database import Database
@@ -30,8 +32,8 @@ def _json(value: Any, *, stream: Any = sys.stdout) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R1")
-    parser.add_argument("--version", action="version", version="mythos 0.1.0")
+    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R2")
+    parser.add_argument("--version", action="version", version="mythos 0.2.0")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="create an empty SQLite/FTS5 database")
@@ -65,12 +67,12 @@ def _parser() -> argparse.ArgumentParser:
 
     commands.add_parser("stats", help="show corpus inventory counts")
 
-    annotate = commands.add_parser("annotate", help="R2 interface placeholder")
+    annotate = commands.add_parser("annotate", help="store a human L2 annotation")
     annotate.add_argument("kind", choices=("propp", "motif", "atu"))
     annotate.add_argument("--entry", required=True)
     annotate.add_argument("values", nargs="*")
 
-    classify = commands.add_parser("classify", help="R2 interface placeholder")
+    classify = commands.add_parser("classify", help="run an L2 rule-based classifier")
     classify_commands = classify.add_subparsers(dest="classify_command", required=True)
     classify_atu = classify_commands.add_parser("atu")
     classify_atu.add_argument("--entry", required=True)
@@ -95,6 +97,36 @@ def _read_entry(file_name: str) -> dict[str, Any]:
         raise MythosError("entry input must be one JSON object")
     if "entry_id" not in value:
         value["entry_id"] = new_id("ent")
+    return value
+
+
+def _prepare_entry_morphology(entry: dict[str, Any]) -> dict[str, Any] | None:
+    if entry.get("entry_type") != "narrative":
+        return None
+    sequence = entry.get("propp_sequence")
+    if not isinstance(sequence, list):
+        return None
+    validation = validate_propp_sequence(sequence)
+    entry["propp_sequence"] = list(validation.sequence)
+    layers = entry.get("annotation_layers")
+    if isinstance(layers, dict) and isinstance(layers.get("human"), dict):
+        layers["human"]["propp_sequence"] = list(validation.sequence)
+    return validation.as_dict(display=True)
+
+
+def _display_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    value = deepcopy(entry)
+    sequence = value.get("propp_sequence")
+    if isinstance(sequence, list):
+        value["propp_sequence"] = [display_propp_code(str(code)) for code in sequence]
+    layers = value.get("annotation_layers")
+    if isinstance(layers, dict):
+        for layer_name in ("human", "machine"):
+            layer = layers.get(layer_name)
+            if isinstance(layer, dict) and isinstance(layer.get("propp_sequence"), list):
+                layer["propp_sequence"] = [
+                    display_propp_code(str(code)) for code in layer["propp_sequence"]
+                ]
     return value
 
 
@@ -160,21 +192,23 @@ def _run(args: argparse.Namespace) -> int:
                     stream=sys.stderr,
                 )
                 return 1
+            propp_report = _prepare_entry_morphology(entry_value)
             if not args.dry_run:
                 database.add_entry(entry_value)
-            _json(
-                {
-                    "status": "dry_run" if args.dry_run else "added",
-                    "entry_id": entry_value["entry_id"],
-                    "findings": [item.model_dump() for item in lint_findings],
-                }
-            )
+            add_result = {
+                "status": "dry_run" if args.dry_run else "added",
+                "entry_id": entry_value["entry_id"],
+                "findings": [item.model_dump() for item in lint_findings],
+            }
+            if propp_report is not None:
+                add_result["propp"] = propp_report
+            _json(add_result)
             return 0
         if args.entry_command == "show":
             shown_entry = database.get_entry(args.id)
             if shown_entry is None:
                 raise MythosError(f"entry not found: {args.id}")
-            _json(shown_entry)
+            _json(_display_entry(shown_entry))
             return 0
         stored_entries = database.entries(args.id)
         reported_findings = [
@@ -196,8 +230,49 @@ def _run(args: argparse.Namespace) -> int:
         _json(database.stats())
         return 0
 
-    if args.command in {"annotate", "classify"}:
-        morphology_not_available()
+    if args.command == "annotate":
+        database.require_compatible()
+        store = AnnotationStore(database)
+        if args.kind == "propp":
+            validation = store.annotate_propp(args.entry, args.values)
+            _json(
+                {
+                    "status": "annotated",
+                    "entry_id": args.entry,
+                    "kind": "propp",
+                    **validation.as_dict(display=True),
+                }
+            )
+        elif args.kind == "motif":
+            values = store.annotate_motifs(args.entry, args.values)
+            _json(
+                {
+                    "status": "annotated",
+                    "entry_id": args.entry,
+                    "kind": "motif",
+                    "values": values,
+                }
+            )
+        else:
+            values = store.annotate_atu_types(args.entry, args.values)
+            _json(
+                {
+                    "status": "annotated",
+                    "entry_id": args.entry,
+                    "kind": "atu",
+                    "values": values,
+                }
+            )
+        return 0
+    if args.command == "classify":
+        database.require_compatible()
+        classifier_result = RuleBasedAtuClassifier().classify_entry(
+            database,
+            args.entry,
+            include_machine=args.include_machine,
+        )
+        _json(classifier_result)
+        return 0
     if args.command == "slice":
         spacetime_not_available()
     if args.command == "query":

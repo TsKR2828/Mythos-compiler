@@ -242,6 +242,17 @@ class Database:
             ).fetchone()
         return None if row is None else json.loads(str(row[0]))
 
+    def update_entry(self, entry: dict[str, Any]) -> None:
+        """Replace one existing entry after applying the same frozen schema gate as insert."""
+        self.schemas.validate_entry(entry)
+        with self.connection() as connection:
+            cursor = connection.execute(
+                "UPDATE entries SET entry_type = ?, payload_json = ? WHERE entry_id = ?",
+                (entry["entry_type"], canonical_json(entry), entry["entry_id"]),
+            )
+            if cursor.rowcount != 1:
+                raise MythosError(f"entry not found: {entry['entry_id']}")
+
     def entries(self, entry_id: str | None = None) -> list[dict[str, Any]]:
         query = "SELECT payload_json FROM entries"
         params: tuple[str, ...] = ()
