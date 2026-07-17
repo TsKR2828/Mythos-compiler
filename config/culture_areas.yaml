@@ -1,4 +1,4 @@
-version: "1.0"
+version: "1.1"
 areas:
   - east_asia_sinitic
   - east_asia_japonic
@@ -15,6 +15,7 @@ areas:
   - rome_italic
   - celtic
   - germanic_norse
+  - himalaya_tibetan
   - slavic
   - baltic
   - finno_ugric
@@ -29,4 +30,3 @@ areas:
   - oceania_melanesia
   - oceania_micronesia
   - australia_indigenous
-

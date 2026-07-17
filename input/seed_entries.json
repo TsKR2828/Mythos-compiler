@@ -1,0 +1,781 @@
+{
+ "format": "mythos-seed/1",
+ "resolution": "file+char -> unit_ref (R3 build_seed)",
+ "entries": [
+  {
+   "entry_id": "ent_01SEED01000000000000000000",
+   "entry_type": "ritual",
+   "title": "Vedic agnihotra (daily fire offering)",
+   "culture_area": "south_asia_indic",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -1499,
+       "end": -800
+      },
+      "precision": "century",
+      "evidence_grade": "B",
+      "basis": "Griffith 1896; Oldenberg 1894",
+      "note": "吠陀文獻層的學界共識區間"
+     },
+     {
+      "claim_kind": "tradition_active",
+      "interval": {
+       "start": -1499,
+       "end": 2026
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "Oldenberg 1894",
+      "note": "延續實踐至今"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "south_asia_indic",
+    "secondary_areas": [],
+    "region_note": "Vedic north India",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "吠陀傳統的每日火供:日出日落時向聖火獻乳,由持火之家主執行,阿耆尼為人神之間的信使。",
+   "evidence": [
+    {
+     "file": "agnihotra.txt",
+     "char_start": 0,
+     "char_end": 357,
+     "support_type": "scholarly_inference"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "purpose": [
+    "offering"
+   ],
+   "target": [
+    "deities"
+   ],
+   "medium": [
+    "fire",
+    "libation",
+    "chant"
+   ],
+   "offerings": [
+    "milk"
+   ],
+   "officiant": "維持聖火的家主(ahitagni)",
+   "timing_rule": "每日日出與日落各一次",
+   "procedure": [
+    {
+     "step": 1,
+     "action": "於晨昏時刻整備並點燃聖火",
+     "evidence_file": "agnihotra.txt",
+     "char_start": 359,
+     "char_end": 539
+    },
+    {
+     "step": 2,
+     "action": "加熱鮮乳,以規定之杓獻入火中",
+     "evidence_file": "agnihotra.txt",
+     "char_start": 541,
+     "char_end": 665
+    },
+    {
+     "step": 3,
+     "action": "誦念致阿耆尼之定式禱詞",
+     "evidence_file": "agnihotra.txt",
+     "char_start": 667,
+     "char_end": 866
+    }
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED02000000000000000000",
+   "entry_type": "ritual",
+   "title": "Tibetan bsang (juniper smoke offering)",
+   "culture_area": "himalaya_tibetan",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": 1895,
+       "end": 1895
+      },
+      "precision": "year",
+      "evidence_grade": "A",
+      "basis": "Waddell 1895",
+      "note": "以出版品為紀年之實物見證(本批示範採書籍出版年)"
+     },
+     {
+      "claim_kind": "tradition_active",
+      "interval": {
+       "start": 1400,
+       "end": 2026
+      },
+      "precision": "century",
+      "evidence_grade": "D",
+      "basis": "Waddell 1895",
+      "note": "傳統歸屬更早,無法考證,如實標 D"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "himalaya_tibetan",
+    "secondary_areas": [],
+    "region_note": "Tibetan plateau and Himalaya",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "藏地煙供(bsang):於高處焚燒杜松等香料,以香煙上供神祇與護法,煙本身即是供品與淨化媒介。",
+   "evidence": [
+    {
+     "file": "bsang.txt",
+     "char_start": 0,
+     "char_end": 343,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "purpose": [
+    "offering",
+    "purification"
+   ],
+   "target": [
+    "deities",
+    "ghosts_spirits"
+   ],
+   "medium": [
+    "smoke",
+    "incense",
+    "chant"
+   ],
+   "offerings": [
+    "juniper boughs",
+    "aromatic substances"
+   ],
+   "officiant": "在家眾或僧人皆可",
+   "timing_rule": "晨間為常;山口、屋頂等高處",
+   "procedure": [
+    {
+     "step": 1,
+     "action": "於屋頂、山口等高處備妥煙供爐",
+     "evidence_file": "bsang.txt",
+     "char_start": 345,
+     "char_end": 463
+    },
+    {
+     "step": 2,
+     "action": "焚燒杜松枝與香料,升起香煙",
+     "evidence_file": "bsang.txt",
+     "char_start": 465,
+     "char_end": 594
+    },
+    {
+     "step": 3,
+     "action": "隨煙上升向神祇護法致讚頌與祈請",
+     "evidence_file": "bsang.txt",
+     "char_start": 596,
+     "char_end": 779
+    }
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED03000000000000000000",
+   "entry_type": "ritual",
+   "title": "Homeric hecatomb to Apollo (Iliad 1)",
+   "culture_area": "greece_aegean",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -799,
+       "end": -650
+      },
+      "precision": "century",
+      "evidence_grade": "B",
+      "basis": "Butler 1898 (tr.); Homeric scholarship",
+      "note": "史詩成文期共識區間"
+     },
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": -299,
+       "end": -100
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "Ptolemaic Homer papyri (curator note)",
+      "note": "以現存最早紙草見證計"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "greece_aegean",
+    "secondary_areas": [],
+    "region_note": "Troad littoral (narrative setting)",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "《伊利亞特》卷一歸還克律塞伊斯後向阿波羅所行的百牲燔祭:淨手撒麥、祈禱、宰牲焚股、灌奠饗宴。",
+   "evidence": [
+    {
+     "file": "hecatomb.txt",
+     "char_start": 0,
+     "char_end": 240,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "purpose": [
+    "offering",
+    "vow"
+   ],
+   "target": [
+    "deities"
+   ],
+   "medium": [
+    "fire",
+    "sacrifice_animal",
+    "libation"
+   ],
+   "offerings": [
+    "cattle",
+    "barley grains",
+    "wine"
+   ],
+   "officiant": "祭司(克律塞斯)主禱,眾人共役",
+   "timing_rule": "還願性,非曆定",
+   "procedure": [
+    {
+     "step": 1,
+     "action": "淨手,取祭麥",
+     "evidence_file": "hecatomb.txt",
+     "char_start": 242,
+     "char_end": 365
+    },
+    {
+     "step": 2,
+     "action": "祭司代眾祈禱",
+     "evidence_file": "hecatomb.txt",
+     "char_start": 367,
+     "char_end": 458
+    },
+    {
+     "step": 3,
+     "action": "宰牲剝皮,股骨裹脂焚於柴上",
+     "evidence_file": "hecatomb.txt",
+     "char_start": 460,
+     "char_end": 596
+    },
+    {
+     "step": 4,
+     "action": "灌奠酒,香氣升天,眾人饗宴",
+     "evidence_file": "hecatomb.txt",
+     "char_start": 598,
+     "char_end": 772
+    }
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED04000000000000000000",
+   "entry_type": "ritual",
+   "title": "Day of Atonement service (Leviticus 16)",
+   "culture_area": "west_asia_levantine",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -599,
+       "end": -399
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "Leviticus 16 (KJV); critical scholarship",
+      "note": "祭司文獻層斷代,學界估計範圍"
+     },
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": -250,
+       "end": -68
+      },
+      "precision": "century",
+      "evidence_grade": "B",
+      "basis": "Qumran Leviticus scrolls (curator note)",
+      "note": "以現存最早抄本見證計"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "west_asia_levantine",
+    "secondary_areas": [],
+    "region_note": "Jerusalem temple cult",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "《利未記》16 章的贖罪日禮:大祭司沐浴著細麻衣、獻公牛贖己、幔內焚香成雲、二羊一獻於主一負罪縱野。",
+   "evidence": [
+    {
+     "file": "yom_kippur.txt",
+     "char_start": 0,
+     "char_end": 156,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "purpose": [
+    "purification",
+    "offering",
+    "calendrical"
+   ],
+   "target": [
+    "deities"
+   ],
+   "medium": [
+    "sacrifice_animal",
+    "incense",
+    "smoke"
+   ],
+   "offerings": [
+    "bullock",
+    "two goats",
+    "incense"
+   ],
+   "officiant": "大祭司",
+   "timing_rule": "年一次,七月十日(希伯來曆)",
+   "procedure": [
+    {
+     "step": 1,
+     "action": "大祭司沐浴,著聖細麻衣",
+     "evidence_file": "yom_kippur.txt",
+     "char_start": 158,
+     "char_end": 282
+    },
+    {
+     "step": 2,
+     "action": "獻公牛為己與己家贖罪",
+     "evidence_file": "yom_kippur.txt",
+     "char_start": 284,
+     "char_end": 387
+    },
+    {
+     "step": 3,
+     "action": "於幔內以香置火上,煙雲遮施恩座",
+     "evidence_file": "yom_kippur.txt",
+     "char_start": 389,
+     "char_end": 525
+    },
+    {
+     "step": 4,
+     "action": "二羊:一獻於主,一負民罪送曠野",
+     "evidence_file": "yom_kippur.txt",
+     "char_start": 527,
+     "char_end": 689
+    }
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED05000000000000000000",
+   "entry_type": "narrative",
+   "title": "The flood of Uta-napishtim (Gilgamesh XI)",
+   "culture_area": "west_asia_mesopotamian",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": -668,
+       "end": -612
+      },
+      "precision": "decade",
+      "evidence_grade": "A",
+      "basis": "Nineveh library tablets (curator note)",
+      "note": "亞述巴尼拔圖書館泥板,實物紀年"
+     },
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -1299,
+       "end": -1000
+      },
+      "precision": "century",
+      "evidence_grade": "B",
+      "basis": "Standard Babylonian version scholarship",
+      "note": "標準巴比倫版成文期"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "west_asia_mesopotamian",
+    "secondary_areas": [],
+    "region_note": "Nineveh; narrative set at Shuruppak",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "吉爾伽美什史詩第十一版:烏塔那匹什提向吉爾伽美什自述大洪水、方舟避難與獲永生始末。",
+   "evidence": [
+    {
+     "file": "gilgamesh_flood.txt",
+     "char_start": 0,
+     "char_end": 478,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "characters": [
+    {
+     "name": "Uta-napishtim",
+     "role_propp": "hero"
+    },
+    {
+     "name": "Gilgamesh",
+     "role_propp": "other"
+    }
+   ],
+   "propp_sequence": null,
+   "atu_types": [],
+   "motifs": [
+    "A1010"
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED06000000000000000000",
+   "entry_type": "narrative",
+   "title": "Prometheus steals fire (Hesiod)",
+   "culture_area": "greece_aegean",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -750,
+       "end": -650
+      },
+      "precision": "century",
+      "evidence_grade": "B",
+      "basis": "Evelyn-White 1914 (tr.); Hesiodic scholarship",
+      "note": ""
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "greece_aegean",
+    "secondary_areas": [],
+    "region_note": "Boeotia (poet); Mekone (narrative)",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "赫西俄德所記火之竊取:墨科涅分祭後宙斯扣火於人,普羅米修斯以茴香莖藏火盜還,人神俱受其報。",
+   "evidence": [
+    {
+     "file": "prometheus.txt",
+     "char_start": 0,
+     "char_end": 387,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "characters": [
+    {
+     "name": "Prometheus",
+     "role_propp": "hero"
+    },
+    {
+     "name": "Zeus",
+     "role_propp": "villain"
+    }
+   ],
+   "propp_sequence": null,
+   "atu_types": [],
+   "motifs": [
+    "A1415"
+   ]
+  },
+  {
+   "entry_id": "ent_01SEED07000000000000000000",
+   "entry_type": "narrative",
+   "title": "女媧補天(《淮南子·覽冥訓》)",
+   "culture_area": "east_asia_sinitic",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -160,
+       "end": -122
+      },
+      "precision": "decade",
+      "evidence_grade": "B",
+      "basis": "《淮南子》(curator note)",
+      "note": "劉安門下纂成,武帝初獻書"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "east_asia_sinitic",
+    "secondary_areas": [],
+    "region_note": "西漢淮南國(文本);宇宙論場景",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "四極廢九州裂,女媧煉五色石補蒼天、斷鼇足立四極、積蘆灰止淫水——現存最早完整見證在《淮南子·覽冥訓》。",
+   "evidence": [
+    {
+     "file": "nuwa.txt",
+     "char_start": 0,
+     "char_end": 106,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "characters": [
+    {
+     "name": "女媧",
+     "role_propp": "hero"
+    }
+   ],
+   "propp_sequence": null,
+   "atu_types": [],
+   "motifs": []
+  },
+  {
+   "entry_id": "ent_01SEED08000000000000000000",
+   "entry_type": "calendar_custom",
+   "title": "《禮記·月令》孟春時禁",
+   "culture_area": "east_asia_sinitic",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "composition",
+      "interval": {
+       "start": -475,
+       "end": -100
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "《禮記·月令》; Legge 1885",
+      "note": "戰國至漢初編成期,學界估計"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "east_asia_sinitic",
+    "secondary_areas": [],
+    "region_note": "周—漢禮制傳統",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "月令體歲時政令之首月:天子迎春於東郊,是月禁伐木、毋覆巢、毋殺孩蟲。",
+   "evidence": [
+    {
+     "file": "yueling.txt",
+     "char_start": 0,
+     "char_end": 150,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "date_rule": {
+    "calendar": "lunisolar_chinese",
+    "rule_text": "孟春之月(正月)",
+    "rule_struct": {
+     "month": 1
+    }
+   },
+   "periodicity": "annual",
+   "linked_rituals": [],
+   "linked_narratives": []
+  },
+  {
+   "entry_id": "ent_01SEED09000000000000000000",
+   "entry_type": "calendar_custom",
+   "title": "Saturnalia",
+   "culture_area": "rome_italic",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": -59,
+       "end": 17
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "Livy 22.1 (curator note); Fowler 1899",
+      "note": "以李維成書期為見證;所記事件繫於前 217 年"
+     },
+     {
+      "claim_kind": "tradition_active",
+      "interval": {
+       "start": -217,
+       "end": 400
+      },
+      "precision": "century",
+      "evidence_grade": "C",
+      "basis": "Fowler 1899",
+      "note": ""
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "rome_italic",
+    "secondary_areas": [],
+    "region_note": "Rome",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "羅馬仲冬農神節:12 月 17 日起,罷市饋贈,主奴之分暫弛。",
+   "evidence": [
+    {
+     "file": "saturnalia.txt",
+     "char_start": 0,
+     "char_end": 385,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "date_rule": {
+    "calendar": "julian",
+    "rule_text": "自 12 月 17 日起(a.d. XVI Kal. Ian.)",
+    "rule_struct": {
+     "month": 12,
+     "day": 17
+    }
+   },
+   "periodicity": "annual",
+   "linked_rituals": [],
+   "linked_narratives": []
+  },
+  {
+   "entry_id": "ent_01SEED10000000000000000000",
+   "entry_type": "calendar_custom",
+   "title": "Norse Yule (jol)",
+   "culture_area": "germanic_norse",
+   "temporal": {
+    "claims": [
+     {
+      "claim_kind": "earliest_attestation",
+      "interval": {
+       "start": 1220,
+       "end": 1235
+      },
+      "precision": "decade",
+      "evidence_grade": "B",
+      "basis": "Heimskringla, Hakonar saga goda (Laing 1844 tr.)",
+      "note": "斯諾里成書期"
+     },
+     {
+      "claim_kind": "oral_origin_estimate",
+      "interval": {
+       "start": 800,
+       "end": 1000
+      },
+      "precision": "century",
+      "evidence_grade": "D",
+      "basis": "saga 內部宣稱",
+      "note": "薩迦所述前基督教習俗,無法獨立考證"
+     }
+    ]
+   },
+   "geo": {
+    "culture_area": "germanic_norse",
+    "secondary_areas": [],
+    "region_note": "Norway",
+    "lat": null,
+    "lon": null
+   },
+   "summary": "北歐仲冬耶魯節:釀酒宴飲之異教冬節;據《挪威王列傳》,好王哈康將其改期與基督教聖誕同時。",
+   "evidence": [
+    {
+     "file": "yule.txt",
+     "char_start": 0,
+     "char_end": 326,
+     "support_type": "paraphrase"
+    }
+   ],
+   "relations": [],
+   "annotation_layers": {
+    "human": {
+     "annotator": "yueyue+fable",
+     "date": "2026-07-17"
+    },
+    "machine": {}
+   },
+   "date_rule": {
+    "calendar": "other",
+    "rule_text": "仲冬(前基督教曆法);後與聖誕節對齊",
+    "rule_struct": null
+   },
+   "periodicity": "annual",
+   "linked_rituals": [],
+   "linked_narratives": []
+  }
+ ]
+}

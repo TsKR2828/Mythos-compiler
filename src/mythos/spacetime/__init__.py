@@ -1,8 +1,26 @@
-"""L3 public boundary reserved for R3 (§8, §12)."""
+"""Public L3 interval and temporal-slice API."""
 
-from typing import NoReturn
+from mythos.spacetime.intervals import (
+    Interval,
+    after,
+    before,
+    contained_by,
+    contains,
+    meets,
+    overlaps,
+)
+from mythos.spacetime.slice import as_of, build_slice_report, matches_as_of, render_slice_markdown
 
-
-def not_available_in_r1() -> NoReturn:
-    raise NotImplementedError("spacetime is R3 scope; see specification §8 and §12")
-
+__all__ = [
+    "Interval",
+    "after",
+    "as_of",
+    "before",
+    "build_slice_report",
+    "contained_by",
+    "contains",
+    "matches_as_of",
+    "meets",
+    "overlaps",
+    "render_slice_markdown",
+]

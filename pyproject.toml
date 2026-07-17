@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mythos-compiler"
-version = "0.2.0"
+version = "0.3.0"
 description = "Cross-cultural mythology and ritual corpus compiler"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -39,7 +39,6 @@ source = ["mythos"]
 omit = [
   "src/mythos/cli.py",
   "src/mythos/__main__.py",
-  "src/mythos/spacetime/*",
   "src/mythos/compare/*",
 ]
 

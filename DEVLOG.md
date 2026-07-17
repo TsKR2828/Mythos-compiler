@@ -14,6 +14,21 @@
 | --- | --- | --- | --- |
 | tmi.csv | deff145d441ae395066798a0466dab18f18a888ffa64b974dfea6db2c00504cb | github.com/KatjaMellmann/TMI_as_CSV (CC BY 4.0) | 2026-07-15
 aft.csv | 5214f213b2ef99dded16fcd4f5fca9b1e2c0675aff99ea475b1839c21f441ba1 | github.com/j-hagedorn/trilogy (CC BY-NC-SA 4.0 從嚴認定) | 2026-07-17
+
+8950607fdd47bb4b2d3ab7f7248744721c68c83442b7558caa855186e2c31d27  agnihotra.txt
+3421a714c48c4524e6682ec372f76375825351fea22dc480c5535837e5f5ca32  bsang.txt
+c5c2bb5e1ac6f84c3997fbacd97525e0d62d46dd18e906a96b0e4360323fed98  gilgamesh_flood.txt
+3ff463fe2b1c2477cd854a6256dc1b5d29ca88ce66a67db144c52622d7e4434e  hecatomb.txt
+756093cb1afd002a70efca3f8a363cd89fb6705bda68a479fc604cb85d196f76  nuwa.txt
+f3c75f5c8c3879e98fb57c0d731ca96193d4499ef03be7edf4716250521cb117  prometheus.txt
+3d7f350000913c325052c657e9c74540cf63e4370d130141619dcd3f290cdfd5  saturnalia.txt
+6d8184e5204903f6f235ed7ae588ea15001de2106cf633939ac6345a612166cc  yom_kippur.txt
+298153b6b8b1f613a8d5bd0b2e670f8338389c3f9011cb44d2de826ebdacc003  yueling.txt
+d06ab3a2ff1475af1a6e802a68b8a4c6668858804e5afbc4265f7b2eebc7ec70  yule.txt
+85ffa96f3ea43ca25608545fefab5ddd9b6179a77fafddb7a19ba364efea169f  seed_entries.json
+
+
+
 ### Spec freeze
 
 - [ ] spec v1.0 審閱完成，正式凍結（凍結後改動走版本號 v1.1+，並在此記錄變更原因）

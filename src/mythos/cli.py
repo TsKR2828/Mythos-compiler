@@ -23,17 +23,19 @@ from mythos.jsonutil import iso_now
 from mythos.morphology import AnnotationStore, RuleBasedAtuClassifier
 from mythos.morphology.propp import display_propp_code, validate_propp_sequence
 from mythos.paths import database_path, project_root
-from mythos.spacetime import not_available_in_r1 as spacetime_not_available
+from mythos.spacetime import build_slice_report
 from mythos.storage.database import Database
 
 
-def _json(value: Any, *, stream: Any = sys.stdout) -> None:
+def _json(value: Any, *, stream: Any | None = None) -> None:
+    if stream is None:
+        stream = sys.stdout
     print(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True), file=stream)
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R2")
-    parser.add_argument("--version", action="version", version="mythos 0.2.0")
+    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R3")
+    parser.add_argument("--version", action="version", version="mythos 0.3.0")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="create an empty SQLite/FTS5 database")
@@ -41,7 +43,9 @@ def _parser() -> argparse.ArgumentParser:
 
     ingest = commands.add_parser("ingest", help="ingest licensed corpus documents")
     ingest.add_argument("--source", type=Path, required=True)
-    ingest.add_argument("--platform", choices=("gutenberg", "sacred_texts", "cbeta"), required=True)
+    ingest.add_argument(
+        "--platform", choices=("gutenberg", "sacred_texts", "cbeta", "manual"), required=True
+    )
     ingest.add_argument("--dry-run", action="store_true")
 
     motifs = commands.add_parser("import-motifs", help="import the registered Motif-Index CSV")
@@ -82,7 +86,7 @@ def _parser() -> argparse.ArgumentParser:
     query.add_argument("query")
     query.add_argument("--out", choices=("md", "json"), default="json")
 
-    slice_command = commands.add_parser("slice", help="R3 interface placeholder")
+    slice_command = commands.add_parser("slice", help="query entries by temporal claim")
     slice_command.add_argument("--year", type=int, required=True)
     slice_command.add_argument("--mode", choices=("attested", "extant"), default="attested")
     return parser
@@ -290,7 +294,9 @@ def _run(args: argparse.Namespace) -> int:
         _json(classifier_result)
         return 0
     if args.command == "slice":
-        spacetime_not_available()
+        database.require_compatible()
+        _json(build_slice_report(database, args.year, args.mode))
+        return 0
     if args.command == "query":
         compare_not_available()
     raise MythosError(f"unsupported command: {args.command}")

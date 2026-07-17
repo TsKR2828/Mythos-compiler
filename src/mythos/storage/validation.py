@@ -28,6 +28,47 @@ SCHEMA_FILES = (
 _TEMPORAL_SCHEMA_ID = "https://mythos.local/schemas/temporal_claim.schema.json"
 
 
+def temporal_entry_issues(entry: dict[str, Any]) -> list[tuple[str, str, str]]:
+    """Return cross-field temporal issues shared by lint and the L0 write gate."""
+
+    temporal = entry.get("temporal")
+    claims = temporal.get("claims", []) if isinstance(temporal, dict) else []
+    if not isinstance(claims, list):
+        return []
+    issues: list[tuple[str, str, str]] = []
+    for index, claim in enumerate(claims):
+        if not isinstance(claim, dict):
+            continue
+        interval = claim.get("interval")
+        if not isinstance(interval, dict):
+            continue
+        start = interval.get("start")
+        end = interval.get("end")
+        if not isinstance(start, int) or not isinstance(end, int):
+            continue
+        if start > end:
+            issues.append(
+                (
+                    "reversed_interval",
+                    "temporal interval start must be <= end",
+                    f"$.temporal.claims[{index}].interval",
+                )
+            )
+        if (
+            start == end
+            and claim.get("precision") in {"day", "year"}
+            and claim.get("evidence_grade") != "A"
+        ):
+            issues.append(
+                (
+                    "false_precision",
+                    "exact day/year claims require evidence grade A (X-06)",
+                    f"$.temporal.claims[{index}]",
+                )
+            )
+    return issues
+
+
 def _inline_external_refs(value: Any, temporal_schema: dict[str, Any]) -> Any:
     if isinstance(value, dict):
         if value.get("$ref") == _TEMPORAL_SCHEMA_ID and len(value) == 1:

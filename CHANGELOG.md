@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0] - 2026-07-17
+
+### R3
+
+- 實作 `src/mythos/spacetime/intervals.py` 六種區間關係與相等／未知端點處理，並把 X-06 單點假精確規則接入所有 entry 新增與更新寫入閘門。
+- 實作 §8.2 `attested`／`extant` 判定、SQLite `culture_area` expression index，以及按文化區與 entry type 分組的 SLICE JSON／Markdown 報告；coverage 逐筆列出 `missing_claim` 或 `interval_unsatisfied`。
+- 接通 `mythos slice --year <int> --mode attested|extant`，新增 Python 3.10–3.12 相容的正典參數排列防回歸測試，版本提升至 0.3.0。
+- 新增 manual study 匯入 adapter 與 `scripts/build_seed.py`：11 檔 checksum 閘門、十份館員筆記匯入、file+char → unit-local char provenance、schema/lint 驗證與十筆 entry idempotency。
+- 依 v1.3 唯一授權變更，在三份既有 entry schema 的 `cultureArea` enum 與版本化 config 加入 `himalaya_tibetan`；其餘五份 schema 位元不變，換發 `reports/r3_schema_manifest.sha256`。
+- 納入 R3 輸入封包與規格／驗收前置文件；種子文字、條目欄位與時間主張保持原始 checksum，Codex 未編輯 `DEVLOG.md`。
+- 更新 `README.md` 與 `ROADMAP.md` 的 v1.3、R2 收貨、R3 待外部驗收、seed builder 與 SLICE 操作說明。
+- 新增 15 項 R3 測試；全套 102 passed，coverage 91.11%，strict mypy、layering、dependency、seed E2E 與 schema 差異稽核全綠。
+- 新增 `reports/round_3_conformance.md` 與三項真實紅→綠 `reports/round_3_mutations.md`（含 P0-13）。
+
 ## [0.2.0] - 2026-07-17
 
 ### R2

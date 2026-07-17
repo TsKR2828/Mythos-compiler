@@ -1,4 +1,3 @@
-"""Mythos Compiler R1 package."""
+"""Mythos Compiler R3 package."""
 
-__version__ = "0.1.0"
-
+__version__ = "0.3.0"

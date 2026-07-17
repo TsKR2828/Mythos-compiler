@@ -8,7 +8,12 @@ from typing import Any, Literal
 
 from pydantic import ValidationError
 
-from mythos.corpus.importers import prepare_cbeta, prepare_gutenberg, prepare_sacred_text
+from mythos.corpus.importers import (
+    prepare_cbeta,
+    prepare_gutenberg,
+    prepare_manual,
+    prepare_sacred_text,
+)
 from mythos.corpus.importers.common import PreparedSource
 from mythos.corpus.ingest_log import write_ingest_log
 from mythos.corpus.splitter import make_text_units
@@ -19,12 +24,13 @@ from mythos.models import IngestOutcome, SourceMetadata
 from mythos.paths import project_root
 from mythos.storage.database import Database
 
-Platform = Literal["gutenberg", "sacred_texts", "cbeta"]
+Platform = Literal["gutenberg", "sacred_texts", "cbeta", "manual"]
 
 _EXTENSIONS: dict[str, set[str]] = {
     "gutenberg": {".txt"},
     "sacred_texts": {".txt"},
     "cbeta": {".xml", ".tei"},
+    "manual": {".txt"},
 }
 
 
@@ -38,6 +44,7 @@ class IngestService:
             "gutenberg": prepare_gutenberg,
             "sacred_texts": prepare_sacred_text,
             "cbeta": prepare_cbeta,
+            "manual": prepare_manual,
         }
         return adapters[platform](path)
 
@@ -130,7 +137,14 @@ class IngestService:
             doc_id=doc_id, units=len(units),
         )
 
-    def ingest_path(self, source: Path, platform: Platform, *, dry_run: bool = False) -> dict[str, Any]:
+    def ingest_path(
+        self,
+        source: Path,
+        platform: Platform,
+        *,
+        dry_run: bool = False,
+        metadata_override: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         started = iso_now()
         outcomes: list[IngestOutcome] = []
         if not source.exists():
@@ -143,9 +157,14 @@ class IngestService:
                     outcomes.append(IngestOutcome(status="warning", source=str(path), reason="source_missing"))
                     continue
                 try:
+                    merged_override = dict(metadata_override or {})
+                    merged_override.update(metadata)
                     outcomes.append(
                         self.ingest_file(
-                            path, platform, metadata_override=metadata, dry_run=dry_run
+                            path,
+                            platform,
+                            metadata_override=merged_override,
+                            dry_run=dry_run,
                         )
                     )
                 except LicenseRejectedError as error:

@@ -31,3 +31,7 @@ class MorphologyError(MythosError):
 
 class GoldenChecksumError(MorphologyError):
     """The AFT golden source does not match the registered checksum."""
+
+
+class SeedBuildError(MythosError):
+    """The registered R3 seed package cannot be built without alteration."""

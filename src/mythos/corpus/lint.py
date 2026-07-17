@@ -8,6 +8,7 @@ from typing import Any
 from mythos.errors import SchemaValidationError
 from mythos.models import LintFinding
 from mythos.storage.database import Database
+from mythos.storage.validation import temporal_entry_issues
 
 _UNIT_REF = re.compile(
     r"^(?P<unit>unit_[0-9A-HJKMNP-TV-Z]{26})(?:#c(?P<start>[0-9]+)-(?P<end>[0-9]+))?$"
@@ -88,37 +89,15 @@ def lint_entry(database: Database, entry: dict[str, Any]) -> list[LintFinding]:
                 _finding("coordinates_without_evidence", "coordinates require entry evidence", "$.geo")
             )
 
+    for code, message, path in temporal_entry_issues(entry):
+        findings.append(_finding(code, message, path))
+
     temporal = entry.get("temporal")
     claims = temporal.get("claims", []) if isinstance(temporal, dict) else []
     if isinstance(claims, list):
         for index, claim in enumerate(claims):
             if not isinstance(claim, dict):
                 continue
-            interval = claim.get("interval")
-            if isinstance(interval, dict):
-                start = interval.get("start")
-                end = interval.get("end")
-                if isinstance(start, int) and isinstance(end, int):
-                    if start > end:
-                        findings.append(
-                            _finding(
-                                "reversed_interval",
-                                "temporal interval start must be <= end",
-                                f"$.temporal.claims[{index}].interval",
-                            )
-                        )
-                    if (
-                        start == end
-                        and claim.get("precision") in {"day", "year"}
-                        and claim.get("evidence_grade") != "A"
-                    ):
-                        findings.append(
-                            _finding(
-                                "false_precision",
-                                "exact day/year claims require evidence grade A (X-06)",
-                                f"$.temporal.claims[{index}]",
-                            )
-                        )
             basis = claim.get("basis")
             if isinstance(basis, str) and basis.startswith("unit_"):
                 findings.extend(
@@ -174,4 +153,3 @@ def lint_entry(database: Database, entry: dict[str, Any]) -> list[LintFinding]:
                     )
                 )
     return findings
-

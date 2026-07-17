@@ -11,7 +11,7 @@ from typing import Any, cast
 
 from mythos.errors import DatabaseVersionError, MythosError
 from mythos.jsonutil import canonical_json, iso_now
-from mythos.storage.validation import SchemaRegistry
+from mythos.storage.validation import SchemaRegistry, temporal_entry_issues
 
 DATABASE_SCHEMA_VERSION = 1
 
@@ -65,6 +65,9 @@ CREATE TABLE IF NOT EXISTS entries (
     entry_type TEXT NOT NULL CHECK(entry_type IN ('narrative', 'ritual', 'calendar_custom')),
     payload_json TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS entries_culture_area_idx
+ON entries(json_extract(payload_json, '$.culture_area'));
 
 CREATE TABLE IF NOT EXISTS motif_chapters (
     chapter TEXT PRIMARY KEY CHECK(chapter IN ('A','B','C','D','E','F','G','H','J','K','L','M','N','P','Q','R','S','T','U','V','W','X','Z'))
@@ -228,7 +231,7 @@ class Database:
             )
 
     def add_entry(self, entry: dict[str, Any]) -> None:
-        self.schemas.validate_entry(entry)
+        self._validate_entry_for_write(entry)
         with self.connection() as connection:
             connection.execute(
                 "INSERT INTO entries(entry_id, entry_type, payload_json) VALUES (?, ?, ?)",
@@ -244,7 +247,7 @@ class Database:
 
     def update_entry(self, entry: dict[str, Any]) -> None:
         """Replace one existing entry after applying the same frozen schema gate as insert."""
-        self.schemas.validate_entry(entry)
+        self._validate_entry_for_write(entry)
         with self.connection() as connection:
             cursor = connection.execute(
                 "UPDATE entries SET entry_type = ?, payload_json = ? WHERE entry_id = ?",
@@ -263,6 +266,32 @@ class Database:
         with self.connection() as connection:
             rows = connection.execute(query, params).fetchall()
         return [json.loads(str(row[0])) for row in rows]
+
+    def culture_index(self) -> dict[str, list[dict[str, Any]]]:
+        """Return all entries grouped through the persisted culture-area expression index."""
+
+        with self.connection() as connection:
+            rows = connection.execute(
+                """SELECT json_extract(payload_json, '$.culture_area') AS culture_area,
+                          payload_json
+                   FROM entries
+                   ORDER BY culture_area, entry_type, entry_id"""
+            ).fetchall()
+        result: dict[str, list[dict[str, Any]]] = {}
+        for row in rows:
+            result.setdefault(str(row["culture_area"]), []).append(
+                json.loads(str(row["payload_json"]))
+            )
+        return result
+
+    def _validate_entry_for_write(self, entry: dict[str, Any]) -> None:
+        """Apply schema and X-06 temporal lint gates to every direct entry write."""
+
+        self.schemas.validate_entry(entry)
+        issues = temporal_entry_issues(entry)
+        if issues:
+            detail = "; ".join(f"{code}: {message}" for code, message, _path in issues)
+            raise MythosError(f"entry lint failed: {detail}")
 
     def source_documents(self) -> list[dict[str, Any]]:
         with self.connection() as connection:
