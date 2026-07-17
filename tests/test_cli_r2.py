@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from mythos.cli import _parse_args, _parser
 from mythos.corpus.ingest import IngestService
 from mythos.storage import Database
 from tests.helpers import valid_narrative
@@ -38,6 +39,18 @@ def _output(result: subprocess.CompletedProcess[str]) -> dict[str, Any]:
     value = json.loads(result.stdout)
     assert isinstance(value, dict)
     return value
+
+
+def test_canonical_annotate_argument_order_is_parseable() -> None:
+    entry_id = "ent_00000000000000000000000000"
+    args = _parse_args(
+        _parser(),
+        ["annotate", "propp", "--entry", entry_id, "M", "N", "Q", "↑"],
+    )
+    assert args.command == "annotate"
+    assert args.kind == "propp"
+    assert args.entry == entry_id
+    assert args.values == ["M", "N", "Q", "↑"]
 
 
 def test_r2_cli_annotate_and_classify_end_to_end(

@@ -88,6 +88,22 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _parse_args(
+    parser: argparse.ArgumentParser, argv: Sequence[str] | None = None
+) -> argparse.Namespace:
+    args, trailing = parser.parse_known_args(argv)
+    if trailing:
+        values = getattr(args, "values", None)
+        if (
+            args.command != "annotate"
+            or not isinstance(values, list)
+            or any(value.startswith("-") for value in trailing)
+        ):
+            parser.error(f"unrecognized arguments: {' '.join(trailing)}")
+        values.extend(trailing)
+    return args
+
+
 def _read_entry(file_name: str) -> dict[str, Any]:
     if file_name == "-":
         value = json.load(sys.stdin)
@@ -282,7 +298,7 @@ def _run(args: argparse.Namespace) -> int:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
-    args = parser.parse_args(argv)
+    args = _parse_args(parser, argv)
     try:
         return _run(args)
     except (MythosError, NotImplementedError, sqlite3.Error, OSError, json.JSONDecodeError) as error:
