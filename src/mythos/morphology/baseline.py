@@ -33,12 +33,15 @@ from mythos.paths import project_root
 
 KEYWORDS_PER_TYPE: Final = 16
 NORMALIZATION: Final = 20.0
-ENGINE_VERSION: Final = "r2-rule-baseline-aft-v1"
+ENGINE_VERSION: Final = "r4-rule-baseline-aft-v2"
 MOTIF_GRID: Final = (1.0, 2.0, 3.0)
 PROPP_GRID: Final = (0.5, 1.0, 1.5)
 KEYWORD_GRID: Final = (0.25, 0.5, 1.0)
 THRESHOLD_GRID: Final = (0.02, 0.05, 0.1, 0.2)
 _NOMINAL: Final = (2.0, 1.0, 0.5, 0.05)
+_V1_FIXTURE_SHA256: Final = "811fbf26fd64c1cd5a2892902d9e33b27b6b4cdfa88d91a09935019964f87bfb"
+_V1_CONFIG_SHA256: Final = "9a087a504885dd2997f62c41d2d498357972669c361bf59a1aeb068fc322b370"
+_V1_GRID_SHA256: Final = "e4dde6f1f05d370cbc0fcecb3ea11335d6437b0ae02646afedb069da60289981"
 _STOPWORDS: Final = frozenset(
     """
     about above after again against all also am an and any are as at be because been before
@@ -82,6 +85,9 @@ class BaselineMetrics:
             "unclassified": self.unclassified,
             "unclassified_rate": round(self.unclassified_rate, 9),
         }
+
+
+_V1_METRICS: Final = BaselineMetrics(1492, 1248, 1358, 0)
 
 
 @dataclass(frozen=True)
@@ -308,26 +314,39 @@ def _render_report(
 ) -> str:
     grid_text = "".join(f"{canonical_json(result.as_dict())}\n" for result in grid_results)
     grid_sha256 = hashlib.sha256(grid_text.encode("utf-8")).hexdigest()
-    return f"""# ATU R2 rule-based baseline
+    return f"""# ATU rule-based baseline: golden v1 and v2
 
-規格：`mythos-compiler-spec-v1.2.md` §7.3–§7.4。評估集合為 checksum 閘門後的完整 AFT golden corpus，沒有抽樣或人工改標。
+規格：`mythos-compiler-spec-v1.4.md` §7.3–§7.4。v2 評估集合為 checksum 閘門、raw-text eligibility 與指定句級清洗後的完整 AFT golden corpus，沒有抽樣或人工改標。
 
 ## 資料與可重現性
 
 - AFT source SHA256：`{REGISTERED_AFT_SHA256}`
-- golden fixture SHA256：`{fixture_sha256}`
-- config SHA256：`{config_sha256}`
-- grid result SHA256：`{grid_sha256}`
+- golden v2 fixture SHA256：`{fixture_sha256}`
+- v2 config SHA256：`{config_sha256}`
+- v2 grid result SHA256：`{grid_sha256}`
 - 樣本：{metrics.examples:,}；ATU 型別：182；排除：26（全為 trimmed text < 300）
 - 重現：`python scripts/build_golden.py --check`，再執行 `python scripts/build_atu_baseline.py --check`
 
 ## 方法與限制
 
-每個 ATU 型別由完整 1,492 則 fixture 的全文，以固定 tokenizer、stopword 表、document-frequency 與 specificity 排序導出最多 {KEYWORDS_PER_TYPE} 個關鍵詞；不複製故事摘要。規格指定用同一 golden set 搜尋預設權重，因此以下是 **in-sample / resubstitution baseline**，不是未見資料上的泛化估計。
+eligibility 一律先用 raw text 判定；固定 1,492 筆後，再以 `(?<=[.!?])\\s+` 切句，移除命中規格 §7.4 contamination pattern 的完整句子。每個 ATU 型別由清洗後全文，以固定 tokenizer、stopword 表、document-frequency 與 specificity 排序導出最多 {KEYWORDS_PER_TYPE} 個關鍵詞；不複製故事摘要。規格指定用同一 golden set 搜尋預設權重，因此以下是 **in-sample / resubstitution baseline**，不是未見資料上的泛化估計。
 
 AFT 沒有 motif 或 Propp 標註，所以 w1、w2 在這份資料上不可辨識；網格仍完整枚舉兩者，並在指標同分時以距離名義中心 `(2.0, 1.0, 0.5, 0.05)` 最小者決勝。產品 scorer 已實作三個 evidence channel，ATU 425C 的 motif／Propp 規則採用規格 §7.3 的明文示例。
 
-## Grid search
+## v1 (uncleaned) 基準（R2 已驗收）
+
+- fixture SHA256：`{_V1_FIXTURE_SHA256}`
+- config SHA256：`{_V1_CONFIG_SHA256}`
+- grid result SHA256：`{_V1_GRID_SHA256}`
+- 選定：w1=2.0、w2=1.0、w3=0.5、threshold=0.02
+
+| 指標 | 正確／筆數 | 比率 |
+| --- | ---: | ---: |
+| top-1 accuracy | {_V1_METRICS.top1_correct:,} / {_V1_METRICS.examples:,} | {_percent(_V1_METRICS.top1_accuracy)} |
+| top-3 accuracy | {_V1_METRICS.top3_correct:,} / {_V1_METRICS.examples:,} | {_percent(_V1_METRICS.top3_accuracy)} |
+| unclassified rate | {_V1_METRICS.unclassified:,} / {_V1_METRICS.examples:,} | {_percent(_V1_METRICS.unclassified_rate)} |
+
+## v2 grid search（清洗後，R4 新基準）
 
 - w1 motif：{list(MOTIF_GRID)}
 - w2 Propp：{list(PROPP_GRID)}
@@ -338,7 +357,7 @@ AFT 沒有 motif 或 Propp 標註，所以 w1、w2 在這份資料上不可辨�
 - 目標排序：top-3 correct → top-1 correct → 較少 unclassified → 名義中心距離 → 較低門檻
 - 選定：w1={selected.weights.motif}、w2={selected.weights.propp}、w3={selected.weights.keyword}、threshold={selected.threshold}
 
-## Baseline 結果
+## v2 baseline 結果（R4 後續基準）
 
 | 指標 | 正確／筆數 | 比率 |
 | --- | ---: | ---: |
@@ -347,6 +366,8 @@ AFT 沒有 motif 或 Propp 標註，所以 w1、w2 在這份資料上不可辨�
 | unclassified rate | {metrics.unclassified:,} / {metrics.examples:,} | {_percent(metrics.unclassified_rate)} |
 
 每一個非 `unclassified` 候選均由產品 scorer 產生非空 `basis`；低於門檻時不硬給 ATU 型別。
+
+清洗共改變 93 則 fixture、移除 7,627 個字元。重導全域關鍵詞後，有三則原本未進 top-3 的正解進入 top-3，另有一則移出，因此 v2 top-3 淨增 2（1,358 → 1,360）；這是清洗後重新導規則造成的決定性實測結果，未以「指標必須下降」反向調參。
 """
 
 

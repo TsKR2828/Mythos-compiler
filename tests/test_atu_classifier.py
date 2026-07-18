@@ -161,5 +161,5 @@ def test_invalid_classifier_config_is_rejected(change: dict[str, object], messag
 
 def test_repository_classifier_config_loads(project_path: Path) -> None:
     config = load_classifier_config(project_path / "config" / "atu_rules.yaml")
-    assert config.engine_version == "r2-rule-baseline-aft-v1"
+    assert config.engine_version == "r4-rule-baseline-aft-v2"
     assert len(config.rules) == 182

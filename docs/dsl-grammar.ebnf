@@ -1,2 +1,36 @@
-(* Reserved project-structure artifact. The executable DSL belongs to R4 (§9, §12) and is intentionally not implemented in R1. *)
+(* Mythos Compiler v1.4 §9. Only these four forms are accepted. *)
 
+query          = find | compare | slice | trace ;
+
+find           = "FIND", space, entry_type, space, "WHERE", space, condition,
+                 { space, "AND", space, condition },
+                 [ space, "ACROSS", space, "cultures" ] ;
+entry_type     = "narrative" | "ritual" | "calendar_custom" ;
+condition      = identifier, "=", identifier ;
+
+compare        = "COMPARE", space, compare_target, space, "BY", space,
+                 "culture_area" ;
+compare_target = "motif", "(", motif_code, ")"
+               | "ritual_feature", "(", condition, ")" ;
+
+slice          = "SLICE", space, "year", "=", integer,
+                 [ space, "mode", "=", slice_mode ],
+                 [ space, "SHOW", space, identifier ] ;
+slice_mode     = "attested" | "extant" ;
+
+trace          = "TRACE", space, trace_target, space, "FROM", space, identifier ;
+trace_target   = "motif" | "atu" ;
+
+motif_code     = upper, digit, { digit }, { ".", digit, { digit } } ;
+identifier     = ( letter | "_" ), { letter | digit | "_" | "." | "-" } ;
+integer        = [ "-" ], digit, { digit } ;
+space          = whitespace, { whitespace } ;
+whitespace     = " " | "\t" | "\r" | "\n" ;
+letter         = upper | lower ;
+upper          = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+               | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R"
+               | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" ;
+lower          = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i"
+               | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r"
+               | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" ;
+digit          = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;

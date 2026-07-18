@@ -80,7 +80,9 @@ def test_r1_cli_init_ingest_entry_validate_and_stats(
     assert stats["entries"] == 1
 
 
-def test_cli_init_dry_run_and_later_round_boundary(project_path: Path, tmp_path: Path) -> None:
+def test_cli_init_dry_run_leaves_query_without_a_database(
+    project_path: Path, tmp_path: Path
+) -> None:
     database_path = tmp_path / "dry.db"
     result = _output(_run(project_path, database_path, "init", "--dry-run"))
     assert result["writes"] == 0
@@ -92,4 +94,4 @@ def test_cli_init_dry_run_and_later_round_boundary(project_path: Path, tmp_path:
         "FIND ritual WHERE purpose=offering",
     )
     assert deferred.returncode == 2
-    assert "R4 scope" in deferred.stderr
+    assert "database does not exist" in deferred.stderr

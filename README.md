@@ -1,6 +1,6 @@
 # Mythos Compiler
 
-Mythos Compiler 將可授權的神話、宗教文本與儀軌資料匯入可回溯的 SQLite/FTS5 語料庫。本版本是規格 v1.3 的 R3 實作，涵蓋 L0 儲存、L1 語料、L2 形態學與 L3 時空查詢；L4 比較介面仍明確拒絕執行。
+Mythos Compiler 將可授權的神話、宗教文本與儀軌資料匯入可回溯的 SQLite/FTS5 語料庫。本版本是規格 v1.4 的最終 R4 實作，涵蓋 L0 儲存、L1 語料、L2 形態學、L3 時空查詢與 L4 受限比較 DSL。
 
 ## 環境
 
@@ -34,6 +34,8 @@ mythos annotate propp --entry <entry_id> a B C UP D E F
 mythos annotate motif --entry <entry_id> A1010 B640.1
 mythos annotate atu --entry <entry_id> 300 425C
 mythos classify atu --entry <entry_id> [--include-machine]
+mythos query "FIND ritual WHERE purpose=offering AND medium=smoke ACROSS cultures" --out json
+mythos query "COMPARE motif(A1010) BY culture_area" --out md
 mythos slice --year -299 --mode attested|extant
 ```
 
@@ -51,7 +53,7 @@ python scripts/build_atu_baseline.py --check
 pytest -q tests/test_propp.py tests/test_atu_classifier.py tests/test_golden.py
 ```
 
-`input/golden_source/aft.csv` 與 `tests/golden/` 衍生 fixture 依 CC BY-NC-SA 4.0 從嚴認定，只用於測試與 baseline，禁止匯入 `data/mythos.db`。可重現權重、限制與 top-1/top-3 指標見 `reports/atu_baseline.md`。
+`input/golden_source/aft.csv` 與 `tests/golden/` 衍生 fixture 依 CC BY-NC-SA 4.0 從嚴認定，只用於測試與 baseline，禁止匯入 `data/mythos.db`。v1.4 在 raw-text eligibility 固定後移除 ATU 索引編輯句，並以清洗後的 1,492 則 fixture 重導規則；v1／v2 可重現權重、限制與 top-1/top-3 指標見 `reports/atu_baseline.md`。
 
 ## R3 spacetime 與示範種子
 
@@ -65,3 +67,15 @@ pytest -q tests/test_intervals.py tests/test_temporal_lint.py tests/test_slice_c
 ```
 
 `build_seed.py` 先驗 `input/SHA256SUMS.txt` 的 11 筆登記值，再以 manual study 文件匯入十份館員筆記，把全檔 char span 決定性轉成 unit-local provenance，最後經 schema 與 lint 閘門寫入十筆條目；重跑只會跳過相同內容。
+
+## R4 query DSL
+
+L4 只接受 `FIND`、`COMPARE`、`SLICE`、`TRACE` 四個動詞；完整 EBNF 見 `docs/dsl-grammar.ebnf`。Parser 是零額外依賴的手寫遞迴下降實作，語法錯誤會指出行、列與期望 token。`--out json` 先通過 frozen `query_result.schema.json` 才輸出；`--out md` 固定包含標題、來源附註、生成時間與原查詢。
+
+```console
+mythos query "SLICE year=-299 mode=attested" --out json
+mythos query "TRACE motif FROM ent_01SEED05000000000000000000" --out md
+pytest -q tests/test_dsl_fixtures.py tests/test_dsl_seed.py tests/test_cli_r4.py
+```
+
+R4 完成後專案進入 v1.x 維護等待狀態；Web viewer、ML 分類與語料擴充仍屬另立規格的 P2。

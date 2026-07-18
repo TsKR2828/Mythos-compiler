@@ -1,4 +1,10 @@
 {
+  "cleaning": {
+    "applied_after_selection": true,
+    "case_insensitive": true,
+    "removed_sentence_pattern": "(aarne|uther|thompson|type\\s+[0-9]+[A-Za-z]?\\*?)",
+    "sentence_split_pattern": "(?<=[.!?])\\s+"
+  },
   "counts": {
     "distinct_atu_types": 182,
     "eligible_rows": 1492,
@@ -7,6 +13,7 @@
   },
   "eligibility": {
     "atu_id_pattern": "^[0-9]+[A-Z]?\\*?$",
+    "evaluated_on": "raw_text_before_cleaning",
     "minimum_trimmed_text_characters": 300
   },
   "excluded": [
@@ -194,10 +201,10 @@
     }
   ],
   "fixture_file": "aft_golden.jsonl",
-  "fixture_sha256": "811fbf26fd64c1cd5a2892902d9e33b27b6b4cdfa88d91a09935019964f87bfb",
+  "fixture_sha256": "832e29deca354f5fb93a641114fdad99b35c04f0c7c33b2eb38c08de24a6e62b",
   "license": "CC BY-NC-SA 4.0",
   "source_file": "input/golden_source/aft.csv",
   "source_sha256": "5214f213b2ef99dded16fcd4f5fca9b1e2c0675aff99ea475b1839c21f441ba1",
-  "spec_reference": "mythos-compiler-spec-v1.2.md §7.4",
-  "version": "1.0"
+  "spec_reference": "mythos-compiler-spec-v1.4.md §7.4",
+  "version": "2.0"
 }

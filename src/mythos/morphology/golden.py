@@ -34,6 +34,10 @@ EXPECTED_EXCLUDED_ROWS: Final = 26
 EXPECTED_DISTINCT_TYPES: Final = 182
 FIXTURE_NAME: Final = "aft_golden.jsonl"
 MANIFEST_NAME: Final = "aft_manifest.json"
+SENTENCE_SPLIT_PATTERN: Final = re.compile(r"(?<=[.!?])\s+")
+CONTAMINATION_PATTERN: Final = re.compile(
+    r"(aarne|uther|thompson|type\s+[0-9]+[A-Za-z]?\*?)", re.IGNORECASE
+)
 
 
 @dataclass(frozen=True)
@@ -49,14 +53,21 @@ class GoldenCorpus:
     def manifest(self) -> dict[str, Any]:
         fixture_bytes = self.fixture_text.encode("utf-8")
         return {
-            "version": "1.0",
-            "spec_reference": "mythos-compiler-spec-v1.2.md §7.4",
+            "version": "2.0",
+            "spec_reference": "mythos-compiler-spec-v1.4.md §7.4",
             "source_file": "input/golden_source/aft.csv",
             "source_sha256": REGISTERED_AFT_SHA256,
             "license": "CC BY-NC-SA 4.0",
             "eligibility": {
                 "atu_id_pattern": ATU_ID_PATTERN.pattern,
                 "minimum_trimmed_text_characters": MIN_TEXT_CHARS,
+                "evaluated_on": "raw_text_before_cleaning",
+            },
+            "cleaning": {
+                "applied_after_selection": True,
+                "sentence_split_pattern": SENTENCE_SPLIT_PATTERN.pattern,
+                "removed_sentence_pattern": CONTAMINATION_PATTERN.pattern,
+                "case_insensitive": True,
             },
             "counts": {
                 "source_rows": EXPECTED_SOURCE_ROWS,
@@ -79,6 +90,15 @@ def _row_reasons(atu_id: str, text: str) -> list[str]:
     if len(text.strip()) < MIN_TEXT_CHARS:
         reasons.append("short_text")
     return reasons
+
+
+def clean_fixture_text(text: str) -> str:
+    """Remove ATU-index citation sentences after raw-text eligibility is fixed."""
+
+    sentences = SENTENCE_SPLIT_PATTERN.split(text)
+    return " ".join(
+        sentence for sentence in sentences if CONTAMINATION_PATTERN.search(sentence) is None
+    )
 
 
 def read_golden_source(path: Path) -> GoldenCorpus:
@@ -107,6 +127,7 @@ def read_golden_source(path: Path) -> GoldenCorpus:
                 )
                 continue
             row["atu_id"] = atu_id
+            row["text"] = clean_fixture_text(row["text"])
             fixtures.append({"source_row": source_row, **row})
     _assert_expected_counts(fixtures, excluded)
     return GoldenCorpus(path.resolve(), tuple(fixtures), tuple(excluded))

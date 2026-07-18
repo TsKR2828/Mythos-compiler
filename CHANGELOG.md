@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0] - 2026-07-18
+
+### R4
+
+- 以手寫 lexer／遞迴下降 parser 落實 frozen §9 EBNF，只接受 FIND、COMPARE、SLICE、TRACE；拒絕語法糖與額外動詞，錯誤含行、列與期望 token。
+- 實作四動詞 executor、culture-area 彙整、motif／ATU 庫內追蹤、L3 SLICE 復用，以及通過 frozen `query_result.schema.json` 的 JSON envelope。
+- 接通 `mythos query "<DSL>" [--out md|json]`；Markdown 固定回顯標題、來源附註、生成時間、原查詢，所有 CLI placeholder 清除，版本提升至 0.4.0。
+- 依 v1.4 在 raw eligibility 後做句級 AFT 清洗，重建 1,492 筆 fixture 與 182 型 config；top-1 為 1,248、top-3 為 1,360、unclassified 為 0，並在 baseline 保留 v1 uncleaned 數據與實測差異說明。
+- 新增 P0-10／P0-14 精確 seed fixture、schema output、parser negative、located error 與 query CLI 防回歸測試；全套 122 項，L4 正式納入 coverage。
+- schemas 八檔相對 R3 manifest 零位元變動；無新增依賴、未修改 DEVLOG，R1–R3 對外行為保持回歸全綠。
+- 新增 `reports/round_4_conformance.md`、`reports/final_conformance.md` 與三項真實紅→綠 `reports/round_4_mutations.md`。
+
 ## [0.3.0] - 2026-07-17
 
 ### R3

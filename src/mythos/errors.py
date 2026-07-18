@@ -35,3 +35,7 @@ class GoldenChecksumError(MorphologyError):
 
 class SeedBuildError(MythosError):
     """The registered R3 seed package cannot be built without alteration."""
+
+
+class QuerySyntaxError(MythosError):
+    """An L4 query violates the deliberately small v1.4 grammar."""

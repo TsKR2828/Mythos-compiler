@@ -11,6 +11,7 @@ from mythos.jsonutil import sha256_file
 from mythos.morphology.baseline import build_atu_baseline
 from mythos.morphology.golden import (
     ATU_ID_PATTERN,
+    CONTAMINATION_PATTERN,
     EXPECTED_DISTINCT_TYPES,
     EXPECTED_ELIGIBLE_ROWS,
     EXPECTED_EXCLUDED_ROWS,
@@ -19,6 +20,7 @@ from mythos.morphology.golden import (
     MANIFEST_NAME,
     REGISTERED_AFT_SHA256,
     build_golden_corpus,
+    clean_fixture_text,
     load_golden_fixtures,
     read_golden_source,
 )
@@ -46,7 +48,14 @@ def test_golden_builder_checksum_counts_provenance_and_conservation(
     assert all(len(str(fixture["text"]).strip()) >= 300 for fixture in fixtures)
     assert all("source" in fixture and "provenance" in fixture for fixture in fixtures)
     assert all(item["reasons"] == ["short_text"] for item in manifest["excluded"])
+    assert manifest["version"] == "2.0"
+    assert manifest["eligibility"]["evaluated_on"] == "raw_text_before_cleaning"
+    assert manifest["cleaning"]["applied_after_selection"] is True
+    assert not any(
+        CONTAMINATION_PATTERN.search(str(fixture["text"])) for fixture in fixtures
+    )
     fixture_path = project_path / "tests" / "golden" / FIXTURE_NAME
+    assert manifest["fixture_sha256"] == "832e29deca354f5fb93a641114fdad99b35c04f0c7c33b2eb38c08de24a6e62b"
     assert sha256_file(fixture_path) == manifest["fixture_sha256"]
     assert database.stats() == before
 
@@ -63,6 +72,17 @@ def test_golden_checksum_gate_aborts_before_parsing(
         read_golden_source(altered)
 
 
+def test_golden_cleaning_removes_whole_contaminated_sentences_only() -> None:
+    raw = (
+        "The tale itself remains intact. "
+        "See Aarne and Thompson, Type 300. "
+        "Its final narrative sentence remains too!"
+    )
+    assert clean_fixture_text(raw) == (
+        "The tale itself remains intact. Its final narrative sentence remains too!"
+    )
+
+
 def test_baseline_report_and_rules_are_byte_reproducible(project_path: Path) -> None:
     result = build_atu_baseline(check=True)
     report = (project_path / "reports" / "atu_baseline.md").read_text(encoding="utf-8")
@@ -70,8 +90,11 @@ def test_baseline_report_and_rules_are_byte_reproducible(project_path: Path) -> 
     assert result["grid_combinations"] == 108
     assert result["examples"] == EXPECTED_ELIGIBLE_ROWS
     assert result["top1_correct"] == 1248
-    assert result["top3_correct"] == 1358
-    assert result["top3_accuracy"] == pytest.approx(0.910187668)
+    assert result["top3_correct"] == 1360
+    assert result["top3_accuracy"] == pytest.approx(0.91152815)
     assert result["unclassified"] == 0
     assert "in-sample / resubstitution baseline" in report
+    assert "v1 (uncleaned) 基準" in report
     assert "1,358 / 1,492" in report
+    assert "v2 baseline 結果" in report
+    assert "1,360 / 1,492" in report

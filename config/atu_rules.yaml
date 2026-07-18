@@ -1,5 +1,5 @@
 version: '2.0'
-engine_version: r2-rule-baseline-aft-v1
+engine_version: r4-rule-baseline-aft-v2
 weights:
   motif: 2.0
   propp: 1.0
@@ -14,20 +14,20 @@ rules:
   keywords:
   - fox
   - trickster
-  - uther
-  - aarne
-  - thompson
   - ahead
   - road
   - stiff
   - fox's
-  - trick
   - brer
-  - stretched
   - episode
+  - stretched
   - featuring
   - gullible
-  - uses
+  - fish
+  - front
+  - skinned
+  - driving
+  - carrying
 - type: ATU 2
   motifs: []
   propp_fragments: []
@@ -57,10 +57,10 @@ rules:
   - butter
   - melted
   - serving
-  - woke
   - fox
   - paws
   - keg
+  - woke
   - baptism
   - godfather
   - accused
@@ -100,14 +100,14 @@ rules:
   - horse
   - loose
   - fasten
-  - across
   - pull
-  - wolf
   - lying
   - dashed
   - hind
   - legs
   - fastened
+  - kick
+  - across
 - type: ATU 47B
   motifs: []
   propp_fragments: []
@@ -125,9 +125,9 @@ rules:
   - shoer
   - tailless
   - writ
+  - classified
   - episodes
   - excus'd
-  - manx
 - type: ATU 50
   motifs: []
   propp_fragments: []
@@ -419,8 +419,8 @@ rules:
   - skin
   - uncle
   - scarcely
-  - you've
   - catch
+  - you've
   - journey
   - loose
   - brother
@@ -582,9 +582,9 @@ rules:
   - barking
   - creeping
   - dog's
+  - part
   - infant
   - severe
-  - part
 - type: ATU 175
   motifs: []
   propp_fragments: []
@@ -641,8 +641,8 @@ rules:
   - scant
   - immediate
   - loudly
-  - station
   - noted
+  - station
   - emperor's
   - coiled
 - type: ATU 214A
@@ -656,8 +656,8 @@ rules:
   - devouring
   - wander
   - eaten
-  - sing
   - sung
+  - sing
   - verse
   - shell
   - seized
@@ -1011,9 +1011,9 @@ rules:
   - sister
   - quality
   - don
+  - bluebeard
   - dat
   - keys
-  - bluebeard
   - singin
   - company
   - upstairs
@@ -1201,9 +1201,9 @@ rules:
   - lover
   - doves
   - overwhelmed
-  - traditions
   - buried
   - loved
+  - love
 - type: ATU 366
   motifs: []
   propp_fragments: []
@@ -1238,12 +1238,12 @@ rules:
   - law
   - brothers
   - bride
-  - columbia
   - folk
   - bear
-  - brides
   - stay
+  - brides
   - human
+  - refused
 - type: ATU 410
   motifs: []
   propp_fragments: []
@@ -1523,9 +1523,9 @@ rules:
   - blue
   - appropriate
   - tearing
+  - beginning
   - wants
   - fisherman
-  - beginning
   - smallest
   - golden
 - type: ATU 562
@@ -1616,16 +1616,16 @@ rules:
   - himphamp
   - smith
   - stuck
-  - forge
   - naked
+  - forge
   - stark
   - fast
   - smith's
   - charm
   - pull
   - priest's
-  - hay
   - within
+  - hay
   - bed
   - loose
 - type: ATU 592
@@ -1826,8 +1826,8 @@ rules:
   - singing
   - slammed
   - father's
-  - flashed
   - london
+  - flashed
 - type: ATU 726
   motifs: []
   propp_fragments: []
@@ -1881,9 +1881,9 @@ rules:
   - husband's
   - noddle
   - sooner
+  - link
   - state
   - jan
-  - link
   - ornament
   - unsightly
   - woodman
@@ -1923,9 +1923,9 @@ rules:
   - disciples
   - ate
   - sirs
+  - gold
   - corpses
   - plotted
-  - gold
   - quest
   - whereby
 - type: ATU 777
@@ -1944,10 +1944,10 @@ rules:
   - christ
   - deck
   - vessel
-  - weather
-  - superstition
   - judgment
   - account
+  - dutch
+  - sail
 - type: ATU 779
   motifs: []
   propp_fragments: []
@@ -2166,8 +2166,8 @@ rules:
   - reel
   - bought
   - floor
-  - handsome
   - window
+  - handsome
 - type: ATU 910B
   motifs: []
   propp_fragments: []
@@ -2407,7 +2407,7 @@ rules:
   - sown
   - ripened
   - year
-  - planted
+  - devil
 - type: ATU 1137
   motifs: []
   propp_fragments: []
@@ -2763,8 +2763,8 @@ rules:
   - months
   - voyage
   - boy
-  - infant
   - sun
+  - infant
   - surprised
   - sea
 - type: ATU 1365
@@ -2941,12 +2941,12 @@ rules:
   - endure
   - climbed
   - abounding
-  - infidelity
   - jinn
   - sawest
   - aileth
   - separation
   - strumpet
+  - watchful
 - type: ATU 1430
   motifs: []
   propp_fragments: []
@@ -2957,9 +2957,9 @@ rules:
   - chickens
   - honey
   - cows
+  - musing
   - market
   - goats
-  - musing
   - dirhams
   - oil
   - raise
@@ -2977,16 +2977,16 @@ rules:
   - rind
   - spinning
   - choose
-  - sisters
   - distaff
   - errand
   - invited
   - important
-  - bride
   - bye
   - cheese
   - key
   - test
+  - beside
+  - daughter's
 - type: ATU 1540
   motifs: []
   propp_fragments: []
@@ -3004,8 +3004,8 @@ rules:
   - money
   - mounted
   - lot
-  - road
   - ago
+  - road
   - stupidity
 - type: ATU 1548
   motifs: []
@@ -3334,7 +3334,6 @@ rules:
   - funeral
   - sheep's
   - cabbage
-  - fool
   - stupid
   - boy
   - sticking
@@ -3346,6 +3345,7 @@ rules:
   - soul
   - bitch
   - butcher's
+  - fool
   - cap
 - type: ATU 1730
   motifs: []
@@ -3586,7 +3586,7 @@ rules:
   - bake
   - sell
   - thorn
-  - stick
+  - tail
 - type: ATU 2035
   motifs: []
   propp_fragments: []
@@ -3604,9 +3604,9 @@ rules:
   - shorn
   - forlorn
   - waked
-  - nursery
-  - edited
   - worried
+  - milked
+  - links
 - type: ATU 2043
   motifs: []
   propp_fragments: []

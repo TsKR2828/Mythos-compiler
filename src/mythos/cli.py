@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from mythos.audit import validate_all
-from mythos.compare import not_available_in_r1 as compare_not_available
+from mythos.compare import execute_query, render_query_markdown
 from mythos.corpus.importers.atu_skeleton import import_atu_skeleton
 from mythos.corpus.importers.motif_index import import_motifs
 from mythos.corpus.ingest import IngestService
@@ -34,8 +34,8 @@ def _json(value: Any, *, stream: Any | None = None) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R3")
-    parser.add_argument("--version", action="version", version="mythos 0.3.0")
+    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R4")
+    parser.add_argument("--version", action="version", version="mythos 0.4.0")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="create an empty SQLite/FTS5 database")
@@ -82,7 +82,7 @@ def _parser() -> argparse.ArgumentParser:
     classify_atu.add_argument("--entry", required=True)
     classify_atu.add_argument("--include-machine", action="store_true")
 
-    query = commands.add_parser("query", help="R4 interface placeholder")
+    query = commands.add_parser("query", help="execute a constrained L4 DSL query")
     query.add_argument("query")
     query.add_argument("--out", choices=("md", "json"), default="json")
 
@@ -298,7 +298,12 @@ def _run(args: argparse.Namespace) -> int:
         _json(build_slice_report(database, args.year, args.mode))
         return 0
     if args.command == "query":
-        compare_not_available()
+        query_report = execute_query(database, args.query)
+        if args.out == "md":
+            print(render_query_markdown(query_report), end="")
+        else:
+            _json(query_report)
+        return 0
     raise MythosError(f"unsupported command: {args.command}")
 
 
@@ -307,6 +312,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(parser, argv)
     try:
         return _run(args)
-    except (MythosError, NotImplementedError, sqlite3.Error, OSError, json.JSONDecodeError) as error:
+    except (MythosError, sqlite3.Error, OSError, json.JSONDecodeError) as error:
         _json({"status": "ERROR", "error": str(error)}, stream=sys.stderr)
         return 2

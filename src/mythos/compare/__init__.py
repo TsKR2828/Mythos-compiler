@@ -1,8 +1,24 @@
-"""L4 public boundary reserved for R4 (§9, §12)."""
+"""L4 constrained query language, execution, and Markdown output."""
 
-from typing import NoReturn
+from mythos.compare.dsl import (
+    CompareQuery,
+    FindQuery,
+    Predicate,
+    Query,
+    SliceQuery,
+    TraceQuery,
+    parse_query,
+)
+from mythos.compare.engine import execute_query, render_query_markdown
 
-
-def not_available_in_r1() -> NoReturn:
-    raise NotImplementedError("query/compare is R4 scope; see specification §9 and §12")
-
+__all__ = [
+    "CompareQuery",
+    "FindQuery",
+    "Predicate",
+    "Query",
+    "SliceQuery",
+    "TraceQuery",
+    "execute_query",
+    "parse_query",
+    "render_query_markdown",
+]
