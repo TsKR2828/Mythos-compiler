@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0] - 2026-07-19
+
+### R5
+
+- 新增 `src/mythos/site/` 靜態站點匯出器與 `mythos export-site --out-dir docs/` CLI；版本提升至 0.5.0，輸出固定四頁、`.nojekyll`、本地 CSS/JS 與 `window.MYTHOS_*` 資料賦值檔。
+- 依核可 `design/reference-viewer.html` 落實館藏卡片、證據色階、任意年份時間軸、具名 coverage、23 章 Motif-Index 導航／當章子字串搜尋與 about build metadata；無 `fetch()`、外部資源或前端依賴。
+- Motif-Index 46,949 節點依章決定性切成 23 檔，最大實際檔 838,558 bytes；站點只公開館員 seed metadata 與 CC BY 4.0 motif 資料。
+- 新增 1,492 筆 golden title／80 字 prefix 全輸出授權閘門；合法 motif label 的同字碰撞以等價 JavaScript Unicode escape 避免 raw-file 偽陽性，真實 title／全文片段注入仍會中止匯出。
+- 新增 `tests/test_export_determinism.py`、`test_slice_parity.py`、`test_export_license.py`、`test_export_offline.py`、`test_cli_r5.py` 與共用全量站點 fixture，涵蓋 P0-15～18 與 Python 3.10–3.12 正典 CLI 排列。
+- 提交可供 GitHub Pages main `/docs` 直接啟用的實際 `docs/`，並新增 `reports/round_5_conformance.md` 與三項真實紅→綠 `reports/round_5_mutations.md`。
+- 納入 v1.5 spec、R5 prompt、核可 viewer reference 與 R4 外部驗收報告；`schemas/`、`DEVLOG.md`、golden fixture 與所有既有資料輸入未修改。
+
 ## [0.4.0] - 2026-07-18
 
 ### R4

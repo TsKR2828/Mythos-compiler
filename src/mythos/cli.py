@@ -23,6 +23,7 @@ from mythos.jsonutil import iso_now
 from mythos.morphology import AnnotationStore, RuleBasedAtuClassifier
 from mythos.morphology.propp import display_propp_code, validate_propp_sequence
 from mythos.paths import database_path, project_root
+from mythos.site import export_site
 from mythos.spacetime import build_slice_report
 from mythos.storage.database import Database
 
@@ -34,8 +35,8 @@ def _json(value: Any, *, stream: Any | None = None) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R4")
-    parser.add_argument("--version", action="version", version="mythos 0.4.0")
+    parser = argparse.ArgumentParser(prog="mythos", description="Mythos Compiler R5")
+    parser.add_argument("--version", action="version", version="mythos 0.5.0")
     commands = parser.add_subparsers(dest="command", required=True)
 
     init = commands.add_parser("init", help="create an empty SQLite/FTS5 database")
@@ -89,6 +90,9 @@ def _parser() -> argparse.ArgumentParser:
     slice_command = commands.add_parser("slice", help="query entries by temporal claim")
     slice_command.add_argument("--year", type=int, required=True)
     slice_command.add_argument("--mode", choices=("attested", "extant"), default="attested")
+
+    site = commands.add_parser("export-site", help="export the offline static viewer")
+    site.add_argument("--out-dir", type=Path, required=True)
     return parser
 
 
@@ -303,6 +307,9 @@ def _run(args: argparse.Namespace) -> int:
             print(render_query_markdown(query_report), end="")
         else:
             _json(query_report)
+        return 0
+    if args.command == "export-site":
+        _json(export_site(database, args.out_dir))
         return 0
     raise MythosError(f"unsupported command: {args.command}")
 

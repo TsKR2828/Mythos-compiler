@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神話形態學編譯器 · 閱覽室</title>
+<style>
+:root{
+  --ink:#14161f; --panel:#1c2029; --panel2:#232837; --line:#2b3040;
+  --bone:#e8e1d0; --mut:#9aa0ae; --tablet:#c98e5a; --smoke:#7fa8a4;
+  --cut:#c4574a;
+  --gA:#d8a656; --gB:#9dbb8e; --gC:#8fa3bd; --gD:#6f7482;
+  --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",Georgia,serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--ink);color:var(--bone);font-family:var(--sans);line-height:1.65;font-size:15px}
+a{color:var(--tablet)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+header{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--tablet);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.5vw,42px);letter-spacing:.06em;margin:10px 0 6px}
+.sub{color:var(--mut);max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:0 34px;margin-top:26px}
+.stat b{font-family:var(--serif);font-size:22px;color:var(--bone);font-weight:600}
+.stat span{display:block;font-size:12px;color:var(--mut)}
+
+nav.toc{position:sticky;top:0;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:9}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto}
+nav.toc a{display:block;padding:11px 0;font-size:13px;color:var(--mut);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--bone)}
+:focus-visible{outline:2px solid var(--tablet);outline-offset:2px}
+
+section{padding:48px 0 12px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+h2{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.05em}
+.sec-head .en{font-family:var(--mono);font-size:11px;color:var(--mut);letter-spacing:.18em;text-transform:uppercase}
+.lede{color:var(--mut);max-width:64ch;margin-bottom:22px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font-size:12.5px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);cursor:pointer;font-family:var(--sans)}
+.chip[aria-pressed="true"]{border-color:var(--tablet);color:var(--tablet)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 15px;display:flex;flex-direction:column;gap:9px}
+.card .top{display:flex;gap:8px;align-items:center;font-size:11.5px;font-family:var(--mono)}
+.tag{padding:2px 8px;border-radius:4px;letter-spacing:.06em}
+.tag.narrative{background:#3a3050;color:#c9b8ee}
+.tag.ritual{background:#40332a;color:#e0b184}
+.tag.calendar_custom{background:#273a38;color:#93c7bd}
+.cult{color:var(--mut)}
+.card h3{font-family:var(--serif);font-size:17.5px;font-weight:600;line-height:1.45}
+.card p{font-size:13.5px;color:#c6c0b2}
+.claims{border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:5px}
+.claim{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--mut)}
+.grade{font-family:var(--mono);font-size:10.5px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#14161f;font-weight:700;transform:translateY(2px)}
+.gA{background:var(--gA)}.gB{background:var(--gB)}.gC{background:var(--gC)}.gD{background:var(--gD)}
+.claim b{color:#cfc9ba;font-weight:500}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-size:12.5px;color:var(--smoke)}
+details ol{margin:8px 0 2px 20px;font-size:13px;color:#c6c0b2}
+details ol li{margin-bottom:3px}
+.motifs{font-family:var(--mono);font-size:11.5px;color:var(--tablet)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mut);margin-bottom:20px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;transform:translateY(1px)}
+
+/* --- SLICE timeline --- */
+.slicebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 22px 18px;margin-bottom:26px;position:relative;overflow:hidden}
+.slicehead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cmd{font-family:var(--mono);font-size:12.5px;color:var(--smoke)}
+.cmd .p{color:var(--mut)}
+.modes{display:flex;gap:8px}
+.tl{position:relative;padding:6px 0 30px}
+.row{display:grid;grid-template-columns:212px 1fr;gap:12px;align-items:center;padding:5px 0;font-size:12.5px}
+.row .nm{color:var(--mut);text-align:right;line-height:1.3;transition:color .25s}
+.row.on .nm{color:var(--bone)}
+.track{position:relative;height:16px}
+.bar{position:absolute;top:4px;height:8px;border-radius:4px;min-width:6px;opacity:.28;transition:opacity .25s}
+.bar.att{background:var(--tablet)}
+.bar.act{background:var(--smoke)}
+.row.on .bar.hit{opacity:1;box-shadow:0 0 10px color-mix(in srgb,var(--tablet) 55%,transparent)}
+.why{font-family:var(--mono);font-size:10.5px;color:var(--gD);position:absolute;right:0;top:-1px}
+.axis{position:relative;height:24px;margin-left:224px;border-top:1px solid var(--line)}
+.tick{position:absolute;top:0;font-family:var(--mono);font-size:10.5px;color:var(--mut);transform:translateX(-50%);padding-top:6px}
+.tick::before{content:"";position:absolute;top:-1px;left:50%;width:1px;height:5px;background:var(--line)}
+.cutline{position:absolute;top:0;bottom:0;width:1px;background:var(--cut);z-index:2}
+.cutlabel{position:absolute;top:-2px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--cut);background:var(--panel);padding:0 6px}
+.verdict{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px;color:#c6c0b2}
+.verdict b{color:var(--tablet);font-weight:600}
+
+/* --- query desk --- */
+.term{background:#101219;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:13px;margin-bottom:16px;overflow-x:auto}
+.term .ps{color:var(--smoke)}
+.term .kw{color:var(--tablet)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:10px}
+.qnote{font-size:13px;color:var(--mut);margin-bottom:26px}
+
+/* --- motif corner --- */
+.mrow{display:grid;grid-template-columns:34px 1fr 64px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:5px}
+.mrow .code{font-family:var(--mono);color:var(--mut)}
+.mbar{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--tablet),#8a5f3c)}
+.mrow .n{font-family:var(--mono);color:var(--mut);text-align:right;font-size:11px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:20px 0 26px}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;font-size:12.5px;color:var(--mut)}
+footer .mono{font-family:var(--mono);font-size:11px}
+@media (max-width:640px){.row{grid-template-columns:120px 1fr}.axis{margin-left:132px}.row .nm{font-size:11px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Mythos Compiler · v0.4.0 · read-only demo</div>
+    <h1>神話形態學編譯器 <span style="color:var(--mut);font-size:.6em">閱覽室</span></h1>
+    <p class="sub">跨文化神話與儀軌語料庫的靜態快照。以下每一筆資料都來自實際資料庫的查詢輸出——這裡沒有裝飾用的數字。</p>
+    <div class="stats">
+      <div class="stat"><b>46,949</b><span>母題節點（Thompson）</span></div>
+      <div class="stat"><b>1,492</b><span>已標註 golden 故事</span></div>
+      <div class="stat"><b>10</b><span>手工館藏條目</span></div>
+      <div class="stat"><b>8</b><span>文化區</span></div>
+      <div class="stat"><b>A–D</b><span>證據等級制</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#coll">一、館藏</a>
+  <a href="#slice">二、時光刀 SLICE</a>
+  <a href="#query">三、查詢台</a>
+  <a href="#motif">四、母題檔案</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="coll">
+  <div class="sec-head"><h2>一、館藏</h2><span class="en">The Collection</span></div>
+  <p class="lede">第一批十條,由館員手工編目:每條的年代都是「主張」不是「事實」——區間、精確度、證據等級缺一不可,單點年份只有 A 級實物證據才配擁有。</p>
+  <div class="legend">
+    <span><i class="gA" style="background:var(--gA)"></i>A 實物紀年</span>
+    <span><i style="background:var(--gB)"></i>B 學界共識</span>
+    <span><i style="background:var(--gC)"></i>C 學者估計</span>
+    <span><i style="background:var(--gD)"></i>D 傳統說法</span>
+  </div>
+  <div class="chips" role="group" aria-label="篩選條目類型">
+    <button class="chip" data-f="all" aria-pressed="true">全部 10</button>
+    <button class="chip" data-f="ritual" aria-pressed="false">儀軌 4</button>
+    <button class="chip" data-f="narrative" aria-pressed="false">敘事 3</button>
+    <button class="chip" data-f="calendar_custom" aria-pressed="false">歲時 3</button>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="slice">
+  <div class="sec-head"><h2>二、時光刀</h2><span class="en">SLICE year = −299</span></div>
+  <p class="lede">在西元前 300 年下刀。attested 模式只承認「當時已有文獻見證」的條目;extant 模式看「傳統當時是否活著」。落選者不會被隱藏——每一條都被點名,附排除原因。</p>
+  <div class="slicebox">
+    <div class="slicehead">
+      <div class="cmd"><span class="p">$</span> mythos slice --year -299 --mode <span id="modeword">attested</span></div>
+      <div class="modes" role="group" aria-label="切換模式">
+        <button class="chip" data-m="attested" aria-pressed="true">attested 已見證</button>
+        <button class="chip" data-m="extant" aria-pressed="false">extant 存續中</button>
+      </div>
+    </div>
+    <div class="tl" id="tl"></div>
+    <div class="axis" id="axis"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section id="query">
+  <div class="sec-head"><h2>三、查詢台</h2><span class="en">The Reference Desk</span></div>
+  <p class="lede">為順周堂保留的第一個正式查詢:哪些文化用煙向上天遞話。</p>
+  <div class="term"><span class="ps">$</span> mythos query <span class="kw">"FIND ritual WHERE purpose=offering AND medium=smoke ACROSS cultures"</span> --out md</div>
+  <div class="qgrid" id="qres"></div>
+  <p class="qnote">查詢命中 2 條、跨 2 個文化區。喜馬拉雅的桑煙與耶路撒冷幔內的香雲,在同一份結果裡——媒介相同:讓看不見的收件人,收到看得見的信。</p>
+</section>
+
+<section id="motif">
+  <div class="sec-head"><h2>四、母題檔案</h2><span class="en">Motif Index</span></div>
+  <p class="lede">Thompson 母題索引全量 46,949 節點在庫。下為各章規模,與館藏目前掛上的兩枚母題。</p>
+  <div id="chap"></div>
+  <div class="mcards">
+    <div class="card"><div class="top"><span class="tag narrative">MOTIF</span><span class="motifs">A1010</span></div><h3>Deluge</h3><p>大洪水。館藏命中:吉爾伽美什第十一版(烏塔那匹什提的洪水自述)。A 章·神話母題,洪水系 A1010–A1099。</p></div>
+    <div class="card"><div class="top"><span class="tag narrative">MOTIF</span><span class="motifs">A1415</span></div><h3>Theft of fire</h3><p>火之竊取。館藏命中:赫西俄德的普羅米修斯——以茴香莖藏火盜還人間。A 章·文化起源母題。</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>本頁為唯讀快照,資料生成自 repo <span class="mono">TsKR2828/Mythos-compiler</span> commit <span class="mono">48a7250</span> 的實際查詢輸出。正式互動前端(讀取本機資料庫)為 P2 範圍,待新規格。</div>
+  <div style="margin-top:6px">母題資料:Thompson Motif-Index,經 Mellmann (2020) CC BY 4.0 結構化;golden 語料:trilogy 資料集。</div>
+</footer>
+</main>
+
+<script>
+const ENTRIES = [{"id": "ent_01SEED010", "type": "ritual", "title": "Vedic agnihotra (daily fire offering)", "culture": "south_asia_indic", "summary": "吠陀傳統的每日火供:日出日落時向聖火獻乳,由持火之家主執行,阿耆尼為人神之間的信使。", "claims": [{"kind": "composition", "s": -1499, "e": -800, "p": "century", "g": "B", "note": "吠陀文獻層的學界共識區間"}, {"kind": "tradition_active", "s": -1499, "e": 2026, "p": "century", "g": "C", "note": "延續實踐至今"}], "motifs": [], "proc": ["於晨昏時刻整備並點燃聖火", "加熱鮮乳,以規定之杓獻入火中", "誦念致阿耆尼之定式禱詞"], "date_rule": null}, {"id": "ent_01SEED020", "type": "ritual", "title": "Tibetan bsang (juniper smoke offering)", "culture": "himalaya_tibetan", "summary": "藏地煙供(bsang):於高處焚燒杜松等香料,以香煙上供神祇與護法,煙本身即是供品與淨化媒介。", "claims": [{"kind": "earliest_attestation", "s": 1895, "e": 1895, "p": "year", "g": "A", "note": "以出版品為紀年之實物見證(本批示範採書籍出版年)"}, {"kind": "tradition_active", "s": 1400, "e": 2026, "p": "century", "g": "D", "note": "傳統歸屬更早,無法考證,如實標 D"}], "motifs": [], "proc": ["於屋頂、山口等高處備妥煙供爐", "焚燒杜松枝與香料,升起香煙", "隨煙上升向神祇護法致讚頌與祈請"], "date_rule": null}, {"id": "ent_01SEED030", "type": "ritual", "title": "Homeric hecatomb to Apollo (Iliad 1)", "culture": "greece_aegean", "summary": "《伊利亞特》卷一歸還克律塞伊斯後向阿波羅所行的百牲燔祭:淨手撒麥、祈禱、宰牲焚股、灌奠饗宴。", "claims": [{"kind": "composition", "s": -799, "e": -650, "p": "century", "g": "B", "note": "史詩成文期共識區間"}, {"kind": "earliest_attestation", "s": -299, "e": -100, "p": "century", "g": "C", "note": "以現存最早紙草見證計"}], "motifs": [], "proc": ["淨手,取祭麥", "祭司代眾祈禱", "宰牲剝皮,股骨裹脂焚於柴上", "灌奠酒,香氣升天,眾人饗宴"], "date_rule": null}, {"id": "ent_01SEED040", "type": "ritual", "title": "Day of Atonement service (Leviticus 16)", "culture": "west_asia_levantine", "summary": "《利未記》16 章的贖罪日禮:大祭司沐浴著細麻衣、獻公牛贖己、幔內焚香成雲、二羊一獻於主一負罪縱野。", "claims": [{"kind": "composition", "s": -599, "e": -399, "p": "century", "g": "C", "note": "祭司文獻層斷代,學界估計範圍"}, {"kind": "earliest_attestation", "s": -250, "e": -68, "p": "century", "g": "B", "note": "以現存最早抄本見證計"}], "motifs": [], "proc": ["大祭司沐浴,著聖細麻衣", "獻公牛為己與己家贖罪", "於幔內以香置火上,煙雲遮施恩座", "二羊:一獻於主,一負民罪送曠野"], "date_rule": null}, {"id": "ent_01SEED050", "type": "narrative", "title": "The flood of Uta-napishtim (Gilgamesh XI)", "culture": "west_asia_mesopotamian", "summary": "吉爾伽美什史詩第十一版:烏塔那匹什提向吉爾伽美什自述大洪水、方舟避難與獲永生始末。", "claims": [{"kind": "earliest_attestation", "s": -668, "e": -612, "p": "decade", "g": "A", "note": "亞述巴尼拔圖書館泥板,實物紀年"}, {"kind": "composition", "s": -1299, "e": -1000, "p": "century", "g": "B", "note": "標準巴比倫版成文期"}], "motifs": ["A1010"], "proc": [], "date_rule": null}, {"id": "ent_01SEED060", "type": "narrative", "title": "Prometheus steals fire (Hesiod)", "culture": "greece_aegean", "summary": "赫西俄德所記火之竊取:墨科涅分祭後宙斯扣火於人,普羅米修斯以茴香莖藏火盜還,人神俱受其報。", "claims": [{"kind": "composition", "s": -750, "e": -650, "p": "century", "g": "B", "note": ""}], "motifs": ["A1415"], "proc": [], "date_rule": null}, {"id": "ent_01SEED070", "type": "narrative", "title": "女媧補天(《淮南子·覽冥訓》)", "culture": "east_asia_sinitic", "summary": "四極廢九州裂,女媧煉五色石補蒼天、斷鼇足立四極、積蘆灰止淫水——現存最早完整見證在《淮南子·覽冥訓》。", "claims": [{"kind": "composition", "s": -160, "e": -122, "p": "decade", "g": "B", "note": "劉安門下纂成,武帝初獻書"}], "motifs": [], "proc": [], "date_rule": null}, {"id": "ent_01SEED080", "type": "calendar_custom", "title": "《禮記·月令》孟春時禁", "culture": "east_asia_sinitic", "summary": "月令體歲時政令之首月:天子迎春於東郊,是月禁伐木、毋覆巢、毋殺孩蟲。", "claims": [{"kind": "composition", "s": -475, "e": -100, "p": "century", "g": "C", "note": "戰國至漢初編成期,學界估計"}], "motifs": [], "proc": [], "date_rule": "孟春之月(正月)"}, {"id": "ent_01SEED090", "type": "calendar_custom", "title": "Saturnalia", "culture": "rome_italic", "summary": "羅馬仲冬農神節:12 月 17 日起,罷市饋贈,主奴之分暫弛。", "claims": [{"kind": "earliest_attestation", "s": -59, "e": 17, "p": "century", "g": "C", "note": "以李維成書期為見證;所記事件繫於前 217 年"}, {"kind": "tradition_active", "s": -217, "e": 400, "p": "century", "g": "C", "note": ""}], "motifs": [], "proc": [], "date_rule": "自 12 月 17 日起(a.d. XVI Kal. Ian.)"}, {"id": "ent_01SEED100", "type": "calendar_custom", "title": "Norse Yule (jol)", "culture": "germanic_norse", "summary": "北歐仲冬耶魯節:釀酒宴飲之異教冬節;據《挪威王列傳》,好王哈康將其改期與基督教聖誕同時。", "claims": [{"kind": "earliest_attestation", "s": 1220, "e": 1235, "p": "decade", "g": "B", "note": "斯諾里成書期"}, {"kind": "oral_origin_estimate", "s": 800, "e": 1000, "p": "century", "g": "D", "note": "薩迦所述前基督教習俗,無法獨立考證"}], "motifs": [], "proc": [], "date_rule": "仲冬(前基督教曆法);後與聖誕節對齊"}];
+const CULT = {south_asia_indic:"印度吠陀",himalaya_tibetan:"喜馬拉雅·藏地",greece_aegean:"希臘愛琴",
+  west_asia_levantine:"黎凡特",west_asia_mesopotamian:"美索不達米亞",east_asia_sinitic:"漢地",
+  rome_italic:"羅馬",germanic_norse:"北歐"};
+const TYPE = {narrative:"敘事",ritual:"儀軌",calendar_custom:"歲時"};
+const KIND = {earliest_attestation:"最早見證",composition:"成文",oral_origin_estimate:"口傳起源估計",
+  narrative_setting:"敘事背景",tradition_active:"傳統存續"};
+const yr = y => y<=0 ? `前${1-y}` : `${y}`;
+
+/* ---- cards ---- */
+const cards = document.getElementById('cards');
+function card(e){
+  const cl = e.claims.map(c=>`<div class="claim"><span class="grade g${c.g}">${c.g}</span><span><b>${KIND[c.kind]}</b> ${yr(c.s)}–${yr(c.e)}${c.note?` <span style="opacity:.75">· ${c.note}</span>`:''}</span></div>`).join('');
+  const proc = e.proc.length?`<details><summary>儀軌程序 ${e.proc.length} 步</summary><ol>${e.proc.map(p=>`<li>${p}</li>`).join('')}</ol></details>`:'';
+  const mot = e.motifs.length?`<div class="motifs">motif: ${e.motifs.join(' · ')}</div>`:'';
+  const dr = e.date_rule?`<div class="claim"><span style="width:18px;flex:none"></span><span><b>曆法規則</b> ${e.date_rule}</span></div>`:'';
+  return `<article class="card" data-t="${e.type}"><div class="top"><span class="tag ${e.type}">${TYPE[e.type]}</span><span class="cult">${CULT[e.culture]}</span></div><h3>${e.title}</h3><p>${e.summary}</p>${mot}<div class="claims">${cl}${dr}</div>${proc}</article>`;
+}
+cards.innerHTML = ENTRIES.map(card).join('');
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  const f=b.dataset.f;
+  cards.querySelectorAll('.card').forEach(c=>c.style.display=(f==='all'||c.dataset.t===f)?'':'none');
+}));
+
+/* ---- timeline ---- */
+const Y0=-1600, Y1=2100, CUT=-299;
+const px = y => ( (Math.max(Y0,Math.min(Y1,y)) - Y0) / (Y1-Y0) * 100 );
+const tlEl = document.getElementById('tl');
+function judge(e, mode){
+  if(mode==='attested'){
+    const c = e.claims.find(c=>c.kind==='earliest_attestation');
+    if(!c) return {ok:false, why:'missing claim', hit:null};
+    return c.e<=CUT ? {ok:true, hit:c} : {ok:false, why:'interval', hit:null};
+  } else {
+    const c = e.claims.find(c=>c.kind==='tradition_active');
+    if(!c) return {ok:false, why:'missing claim', hit:null};
+    return (c.s<=CUT && CUT<=c.e) ? {ok:true, hit:c} : {ok:false, why:'interval', hit:null};
+  }
+}
+function renderTL(mode){
+  document.getElementById('modeword').textContent = mode;
+  let html='';
+  const inc=[];
+  for(const e of ENTRIES){
+    const v = judge(e, mode);
+    if(v.ok) inc.push(e);
+    const bars = e.claims.filter(c=>c.kind==='earliest_attestation'||c.kind==='tradition_active').map(c=>{
+      const cls = c.kind==='tradition_active'?'act':'att';
+      const hit = v.hit===c ? 'hit' : '';
+      const l = px(c.s), w = Math.max(0.5, px(c.e)-px(c.s));
+      return `<span class="bar ${cls} ${hit}" style="left:${l}%;width:${w}%" title="${KIND[c.kind]} ${yr(c.s)}–${yr(c.e)} (${c.g})"></span>`;
+    }).join('');
+    html += `<div class="row ${v.ok?'on':''}"><div class="nm">${e.title}</div><div class="track">${bars}${v.ok?'':`<span class="why">✕ ${v.why}</span>`}<span class="cutline" style="left:${px(CUT)}%"></span></div></div>`;
+  }
+  tlEl.innerHTML = html;
+  const names = inc.map(e=>`<b>${e.title}</b>`).join('、') || '—';
+  document.getElementById('verdict').innerHTML =
+    mode==='attested'
+    ? `判決:西元前 300 年,現存文獻證據承認的只有 ${names}。泥板贏了——其他九條的最早見證,都晚於這一刀。落選原因逐條標於右側,沉默的資料要被點名,不是被隱藏。`
+    : `判決:西元前 300 年仍在持續實踐、且庫內有存續主張的,是 ${names}(C 級主張)。這把刀切的是「活著」,不是「被寫下」。`;
+}
+const ax = document.getElementById('axis');
+ax.innerHTML = [-1500,-1000,-500,0,500,1000,1500,2000].map(y=>`<span class="tick" style="left:${px(y)}%">${yr(y)}</span>`).join('')
+  + `<span class="cutlabel" style="left:${px(CUT)}%">前300 ✂</span>`;
+document.querySelectorAll('.chip[data-m]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip[data-m]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  renderTL(b.dataset.m);
+}));
+renderTL('attested');
+
+/* ---- query result ---- */
+const hits = ENTRIES.filter(e=>['ent_01SEED020','ent_01SEED040'].includes(e.id));
+document.getElementById('qres').innerHTML = hits.map(card).join('');
+
+/* ---- chapters ---- */
+const CH = {A:5811,B:2673,C:1248,D:7166,E:2223,F:5366,G:1745,H:2753,J:3521,K:3868,L:317,M:851,N:1011,P:850,Q:1511,R:509,S:533,T:1501,U:169,V:1052,W:368,X:751,Z:445};
+const CHN = {A:"神話",B:"動物",C:"禁忌",D:"魔法",E:"亡者",F:"奇蹟",G:"食人魔",H:"考驗",J:"智愚",K:"詭計",L:"命運逆轉",M:"預定未來",N:"機運",P:"社會",Q:"賞罰",R:"俘囚",S:"殘酷",T:"兩性",U:"人生",V:"宗教",W:"品性",X:"詼諧",Z:"雜纂"};
+const mx = Math.max(...Object.values(CH));
+document.getElementById('chap').innerHTML = Object.entries(CH).map(([k,v])=>
+  `<div class="mrow"><span class="code">${k}</span><div><div style="font-size:11.5px;color:var(--mut);margin-bottom:2px">${CHN[k]}</div><div class="mbar" style="width:${(v/mx*100).toFixed(1)}%"></div></div><span class="n">${v.toLocaleString()}</span></div>`
+).join('');
+</script>
+</body>
+</html>

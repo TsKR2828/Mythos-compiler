@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>館藏 · Mythos Compiler 閱覽室</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/meta.js" defer></script>
+  <script src="data/entries.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/index.js" defer></script>
+</head>
+<body data-page="collection">
+  <a class="skip-link" href="#content">跳至內容</a>
+  <header class="site-header"><div class="wrap">
+    <div class="kicker">Mythos Compiler · v0.5.0 · read-only archive</div>
+    <h1>神話形態學編譯器 <small>閱覽室</small></h1>
+    <p class="sub">跨文化神話、儀軌與歲時條目的離線靜態快照。年代在此是帶區間與證據等級的主張，不是假裝精確的日期。</p>
+    <div class="stats" data-site-stats></div>
+  </div></header>
+  <nav class="site-nav" aria-label="主要頁面"><div class="wrap">
+    <a href="index.html" data-page="collection">一、館藏</a>
+    <a href="slice.html" data-page="slice">二、時光刀</a>
+    <a href="motifs.html" data-page="motifs">三、母題檔案</a>
+    <a href="about.html" data-page="about">四、關於</a>
+  </div></nav>
+  <main id="content" class="wrap">
+    <section>
+      <div class="sec-head"><h2>一、館藏</h2><span class="en">The Collection</span></div>
+      <p class="lede">館員自撰的種子條目按穩定 ID 排列。你可以依條目型別或文化區收窄視野；儀軌程序保留順序與 evidence reference。</p>
+      <div class="legend" aria-label="證據等級">
+        <span><i class="gA"></i>A 實物紀年</span><span><i class="gB"></i>B 學界共識</span>
+        <span><i class="gC"></i>C 學者估計</span><span><i class="gD"></i>D 傳統說法</span>
+      </div>
+      <div class="toolbar">
+        <label class="control">條目型別
+          <select id="entry-type"><option value="">全部型別</option><option value="ritual">儀軌</option><option value="narrative">敘事</option><option value="calendar_custom">歲時</option></select>
+        </label>
+        <label class="control">文化區
+          <select id="culture-area"><option value="">全部文化區</option></select>
+        </label>
+      </div>
+      <div class="result-count" id="entry-count" aria-live="polite"></div>
+      <div class="grid" id="entry-grid"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">唯讀匯出 · commit <span class="mono" data-commit></span> · generated <span class="mono" data-generated></span></div></footer>
+</body>
+</html>

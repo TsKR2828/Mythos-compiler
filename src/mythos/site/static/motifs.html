@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>母題檔案 · Mythos Compiler 閱覽室</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/meta.js" defer></script>
+  <script src="data/motif_manifest.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/motifs.js" defer></script>
+</head>
+<body data-page="motifs">
+  <a class="skip-link" href="#content">跳至內容</a>
+  <header class="site-header"><div class="wrap">
+    <div class="kicker">Mythos Compiler · Thompson Motif-Index</div>
+    <h1>母題檔案 <small>二十三章</small></h1>
+    <p class="sub">A 至 Z 並不包含 I、O、Y。每章資料按需以本地 script 載入；搜尋比對目前章節的編碼與標籤子字串。</p>
+    <div class="stats" data-site-stats></div>
+  </div></header>
+  <nav class="site-nav" aria-label="主要頁面"><div class="wrap">
+    <a href="index.html" data-page="collection">一、館藏</a>
+    <a href="slice.html" data-page="slice">二、時光刀</a>
+    <a href="motifs.html" data-page="motifs">三、母題檔案</a>
+    <a href="about.html" data-page="about">四、關於</a>
+  </div></nav>
+  <main id="content" class="wrap">
+    <section>
+      <div class="sec-head"><h2>三、母題檔案</h2><span class="en">Motif Index</span></div>
+      <p class="lede">46,949 個實體與 implied hierarchy 節點依章切檔。切換章節時才載入該章，雙擊本頁或放上 GitHub Pages 都能使用。</p>
+      <div class="chapter-nav" id="chapter-nav" aria-label="母題章節"></div>
+      <label class="control" style="max-width:520px;margin-bottom:14px">標籤或編碼子字串
+        <input id="motif-search" type="search" placeholder="例如 Deluge 或 A1010" autocomplete="off">
+      </label>
+      <div class="result-count" id="motif-status" aria-live="polite"></div>
+      <div class="motif-list" id="motif-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">資料：Mellmann (2020), TMI_as_CSV, CC BY 4.0 · commit <span class="mono" data-commit></span></div></footer>
+</body>
+</html>

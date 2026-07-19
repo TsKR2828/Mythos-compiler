@@ -39,3 +39,11 @@ class SeedBuildError(MythosError):
 
 class QuerySyntaxError(MythosError):
     """An L4 query violates the deliberately small v1.4 grammar."""
+
+
+class SiteExportError(MythosError):
+    """The R5 static site cannot be exported safely or completely."""
+
+
+class SiteLicenseError(SiteExportError):
+    """A generated site artifact violates the golden-corpus isolation gate."""

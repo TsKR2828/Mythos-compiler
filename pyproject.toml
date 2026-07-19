@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mythos-compiler"
-version = "0.4.0"
+version = "0.5.0"
 description = "Cross-cultural mythology and ritual corpus compiler"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,6 +27,9 @@ mythos = "mythos.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"mythos.site" = ["static/*.html", "static/assets/*.css", "static/assets/*.js"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"

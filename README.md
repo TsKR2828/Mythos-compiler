@@ -1,6 +1,6 @@
 # Mythos Compiler
 
-Mythos Compiler 將可授權的神話、宗教文本與儀軌資料匯入可回溯的 SQLite/FTS5 語料庫。本版本是規格 v1.4 的最終 R4 實作，涵蓋 L0 儲存、L1 語料、L2 形態學、L3 時空查詢與 L4 受限比較 DSL。
+Mythos Compiler 將可授權的神話、宗教文本與儀軌資料匯入可回溯的 SQLite/FTS5 語料庫。本版本依規格 v1.5 涵蓋 L0 儲存、L1 語料、L2 形態學、L3 時空查詢、L4 受限比較 DSL，以及 R5 的離線靜態閱覽站匯出。
 
 ## 環境
 
@@ -37,6 +37,7 @@ mythos classify atu --entry <entry_id> [--include-machine]
 mythos query "FIND ritual WHERE purpose=offering AND medium=smoke ACROSS cultures" --out json
 mythos query "COMPARE motif(A1010) BY culture_area" --out md
 mythos slice --year -299 --mode attested|extant
+mythos export-site --out-dir docs/
 ```
 
 一般文本匯入可在來源檔旁放置 `<檔名>.metadata.json`。欄位沿用 `source_document` schema，但 `doc_id`、`ingested_at`、`checksum_sha256` 由匯入器產生；`content_file` 可用於目錄層級的 `manifest.json`。Sacred Texts 必須逐檔明載非 `unknown` 授權，否則依規格拒收。Gutenberg 與 CBETA 會使用規格授權表的來源預設值，但 sidecar 可補齊書目資訊。
@@ -78,4 +79,17 @@ mythos query "TRACE motif FROM ent_01SEED05000000000000000000" --out md
 pytest -q tests/test_dsl_fixtures.py tests/test_dsl_seed.py tests/test_cli_r4.py
 ```
 
-R4 完成後專案進入 v1.x 維護等待狀態；Web viewer、ML 分類與語料擴充仍屬另立規格的 P2。
+R4 完成後專案進入 v1.x 維護狀態；ML 分類與語料擴充仍屬另立規格的 P2。
+
+## R5 離線閱覽站
+
+`export-site` 讀取目前的 SQLite 資料庫，輸出四個純 HTML/CSS/JavaScript 頁面：館藏、任意年份 SLICE、23 章 Motif-Index 與來源／授權資訊。資料經 `window.MYTHOS_*` 賦值檔載入，不使用 `fetch()`、外部字型、前端套件或 CDN，因此可以直接以 `file://` 開啟，也能從 GitHub Pages 的 main `/docs` 發佈。
+
+```console
+mythos init
+mythos import-motifs --file input/motif_index/tmi.csv
+python scripts/build_seed.py
+mythos export-site --out-dir docs/
+```
+
+每章 motif 檔在匯出時強制小於 2 MB。只有 CC BY 4.0 的 Motif-Index 與館員自撰 seed metadata 可以進站；1,492 筆 golden fixture 的篇名與 80 字全文前綴會在整個輸出上接受授權黑名單掃描，命中即中止。repo 內 `docs/` 是可直接發佈的實際匯出，待 R5 外部驗收收貨後再於 GitHub Pages 啟用。
