@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>關於與授權 · Mythos Compiler 閱覽室</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/meta.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/about.js" defer></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#content">跳至內容</a>
+  <header class="site-header"><div class="wrap">
+    <div class="kicker">Mythos Compiler · Provenance &amp; License</div>
+    <h1>關於 <small>來源、授權、生成</small></h1>
+    <p class="sub">這不是即時百科，而是由可回溯資料庫決定性匯出的唯讀快照。公開範圍與授權界線在生成時受到硬性檢查。</p>
+    <div class="stats" data-site-stats></div>
+  </div></header>
+  <nav class="site-nav" aria-label="主要頁面"><div class="wrap">
+    <a href="index.html" data-page="collection">一、館藏</a>
+    <a href="slice.html" data-page="slice">二、時光刀</a>
+    <a href="motifs.html" data-page="motifs">三、母題檔案</a>
+    <a href="about.html" data-page="about">四、關於</a>
+  </div></nav>
+  <main id="content" class="wrap">
+    <section>
+      <div class="sec-head"><h2>四、生成 metadata</h2><span class="en">Build record</span></div>
+      <p class="lede">commit、生成時間與庫存統計直接來自匯出器，不是頁面裝飾數字。</p>
+      <div class="metadata">
+        <div class="meta-card"><h3>Build</h3><dl id="build-metadata"></dl></div>
+        <div class="meta-card"><h3>Inventory</h3><dl id="inventory-metadata"></dl></div>
+      </div>
+      <div class="sec-head"><h2>資料來源與授權</h2><span class="en">Attribution</span></div>
+      <div class="source-list">
+        <article class="source"><h3>Thompson Motif-Index 結構化資料</h3><p><strong>Mellmann (2020), TMI_as_CSV</strong>，CC BY 4.0，DOI 10.17605/OSF.IO/XEB67。原 Thompson Motif-Index 在美國屬公有領域；本站仍完整保留結構化資料集的 CC BY 出處。</p></article>
+        <article class="source"><h3>種子條目與館員筆記</h3><p>本專案策展人自撰之 study metadata，授權狀態記為 permission_granted。條目摘要、程序與時間主張均由本機資料庫匯出。</p></article>
+        <article class="source"><h3>Golden corpus 隔離</h3><p>AFT／trilogy golden fixtures 僅用於分類器測試與統計，不公開故事全文。匯出器會以 1,492 筆 title 與 text prefix 黑名單掃描整個輸出，命中即中止。</p></article>
+        <article class="source"><h3>軟體</h3><p>Mythos Compiler 0.5.0。本站沒有後端、外部字型、CSS framework 或前端套件；資料以本地 JavaScript 賦值檔載入。</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">GitHub Pages /docs layout · generated <span class="mono" data-generated></span> · commit <span class="mono" data-commit></span></div></footer>
+</body>
+</html>

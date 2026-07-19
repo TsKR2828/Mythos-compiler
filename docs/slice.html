@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>時光刀 · Mythos Compiler 閱覽室</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="data/meta.js" defer></script>
+  <script src="data/entries.js" defer></script>
+  <script src="assets/slice-core.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/slice.js" defer></script>
+</head>
+<body data-page="slice">
+  <a class="skip-link" href="#content">跳至內容</a>
+  <header class="site-header"><div class="wrap">
+    <div class="kicker">Mythos Compiler · Temporal Slice</div>
+    <h1>時光刀 <small>任意年份橫切</small></h1>
+    <p class="sub">用天文年號在歷史上落刀。attested 問「當時是否已有文獻見證」；extant 問「傳統當時是否仍在存續」。</p>
+    <div class="stats" data-site-stats></div>
+  </div></header>
+  <nav class="site-nav" aria-label="主要頁面"><div class="wrap">
+    <a href="index.html" data-page="collection">一、館藏</a>
+    <a href="slice.html" data-page="slice">二、時光刀</a>
+    <a href="motifs.html" data-page="motifs">三、母題檔案</a>
+    <a href="about.html" data-page="about">四、關於</a>
+  </div></nav>
+  <main id="content" class="wrap">
+    <section>
+      <div class="sec-head"><h2>二、時光刀</h2><span class="en">SLICE</span></div>
+      <p class="lede">年份可自由輸入；西元前 300 年請輸入 <span class="mono">-299</span>。落選者不會消失，coverage 會逐條列出缺少主張或區間不符合。</p>
+      <div class="slice-panel">
+        <div class="slice-controls">
+          <label class="control">天文年號
+            <input id="slice-year" type="number" step="1" value="-299" inputmode="numeric">
+          </label>
+          <div><div class="control" style="margin-bottom:5px">查詢模式</div><div class="mode-buttons" role="group" aria-label="SLICE 模式">
+            <button class="chip" type="button" data-slice-mode="attested" aria-pressed="true">attested 已見證</button>
+            <button class="chip" type="button" data-slice-mode="extant" aria-pressed="false">extant 存續中</button>
+          </div></div>
+        </div>
+        <div class="command" id="slice-command"></div>
+        <div class="timeline" id="timeline"></div>
+        <div id="slice-verdict" style="margin-top:18px" aria-live="polite"></div>
+      </div>
+      <div class="sec-head"><h2>Coverage</h2><span class="en">Named exclusions</span></div>
+      <p class="lede">沉默的資料要被點名，不是被隱藏。</p>
+      <div class="coverage" id="slice-coverage"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">瀏覽器端 §8.2 實作 · commit <span class="mono" data-commit></span> · generated <span class="mono" data-generated></span></div></footer>
+</body>
+</html>
