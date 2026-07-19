@@ -46,13 +46,20 @@
     }).join("");
   }
 
+  function renderProcedure(entry) {
+    if (!Array.isArray(entry.procedure) || !entry.procedure.length) return "";
+    const steps = [];
+    for (const step of entry.procedure) {
+      steps.push(`<li><span class="procedure-action">${escapeHtml(step.action)}</span><span class="evidence-ref">${escapeHtml(step.evidence_ref)}</span></li>`);
+    }
+    return `<details class="procedure" open><summary>儀軌程序 ${entry.procedure.length} 步</summary><ol>${steps.join("")}</ol></details>`;
+  }
+
   function card(entry) {
     const motifs = Array.isArray(entry.motifs) && entry.motifs.length
       ? `<div class="motifs">motif: ${entry.motifs.map(escapeHtml).join(" · ")}</div>`
       : "";
-    const procedure = Array.isArray(entry.procedure) && entry.procedure.length
-      ? `<details><summary>儀軌程序 ${entry.procedure.length} 步</summary><ol>${entry.procedure.map((step) => `<li>${escapeHtml(step.action)}<span class="evidence-ref">${escapeHtml(step.evidence_ref)}</span></li>`).join("")}</ol></details>`
-      : "";
+    const procedure = renderProcedure(entry);
     const vocabValues = [
       ...(Array.isArray(entry.purpose) ? entry.purpose : []),
       ...(Array.isArray(entry.medium) ? entry.medium : [])
@@ -103,6 +110,7 @@
     claims,
     escapeHtml,
     formatYear,
+    renderProcedure,
     renderChrome
   };
   if (document.readyState === "loading") {
