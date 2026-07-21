@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | tmi.csv | deff145d441ae395066798a0466dab18f18a888ffa64b974dfea6db2c00504cb | github.com/KatjaMellmann/TMI_as_CSV (CC BY 4.0) | 2026-07-15
 aft.csv | 5214f213b2ef99dded16fcd4f5fca9b1e2c0675aff99ea475b1839c21f441ba1 | github.com/j-hagedorn/trilogy (CC BY-NC-SA 4.0 從嚴認定) | 2026-07-17
+| jingchu_zhengyue.txt | 0892bd3030ec5728a2890bfdce8842cd3810fd37a334d07140243a0ccc969896 | 維基文庫《荊楚歲時記》正月段（公有領域；專案擁有者複製提供） | 2026-07-21 |
 
 8950607fdd47bb4b2d3ab7f7248744721c68c83442b7558caa855186e2c31d27  agnihotra.txt
 3421a714c48c4524e6682ec372f76375825351fea22dc480c5535837e5f5ca32  bsang.txt
